@@ -6,9 +6,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta name="description"
-content="Elene Zakariadze — Social Media Manager, Digital Marketer and Content Creator.">
-
 <title>Elene Zakariadze — Portfolio</title>
 
 <style>
@@ -18,8 +15,9 @@ content="Elene Zakariadze — Social Media Manager, Digital Marketer and Content
   --ink: #323234;
   --blue: #1d71b9;
   --sky: #36a9e2;
-  --line: #bdbeb4;
   --yellow: #ffe578;
+  --navy: #142d49;
+  --line: #bdbeb4;
 }
 
 * {
@@ -39,19 +37,14 @@ body {
 }
 
 a {
-  color: inherit;
   text-decoration: none;
+  color: inherit;
 }
 
 button {
-  font-family: inherit;
   cursor: pointer;
-}
-
-button:focus-visible,
-a:focus-visible {
-  outline: 3px solid var(--sky);
-  outline-offset: 4px;
+  font-family: inherit;
+  border: none;
 }
 
 h1, h2, h3, p {
@@ -86,7 +79,6 @@ nav {
 nav div {
   display: flex;
   gap: 30px;
-  flex-wrap: wrap;
 }
 
 nav a {
@@ -107,7 +99,7 @@ section {
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 14px;
+  gap: 12px;
   padding: 18px 0;
   margin-bottom: 32px;
   border-bottom: 1px solid var(--line);
@@ -118,7 +110,7 @@ section {
 
 h2 {
   font-size: clamp(42px, 7vw, 98px);
-  line-height: .93;
+  line-height: .95;
   letter-spacing: -.075em;
   color: var(--blue);
 }
@@ -144,10 +136,6 @@ h2 {
   gap: 16px;
   margin-top: 35px;
   min-height: 410px;
-}
-
-.identity {
-  animation: arrive .8s .2s ease both;
 }
 
 .identity strong {
@@ -239,11 +227,6 @@ h2 {
   letter-spacing: -.05em;
 }
 
-.paper p {
-  font-size: 13px;
-  margin-top: 8px;
-}
-
 .paper-one {
   background: #f8eacc;
   transform: rotate(-14deg) translate(-5%, -6%);
@@ -255,7 +238,7 @@ h2 {
 }
 
 .paper-three {
-  background: #ffffff;
+  background: white;
   transform: rotate(-8deg) translate(-3%, -8%);
 }
 
@@ -265,7 +248,6 @@ h2 {
 }
 
 .paper-five {
-  background: var(--paper);
   transform: rotate(-5deg);
 }
 
@@ -318,7 +300,6 @@ h2 {
   width: 100%;
   height: 100%;
   background: transparent;
-  border: none;
 }
 
 .open-label {
@@ -346,32 +327,29 @@ h2 {
   color: #123c58;
   font: 12px monospace;
   text-transform: uppercase;
-  letter-spacing: 1px;
 }
 
-/* EXPERIENCE POPUP */
+/* POPUPS */
 
 dialog {
   border: none;
   padding: 0;
   background: transparent;
   width: min(590px, 94vw);
-  max-height: 94vh;
   max-height: 94dvh;
   color: var(--ink);
 }
 
 dialog::backdrop {
-  background: #172333a8;
-  backdrop-filter: blur(7px);
+  background: #172333b0;
+  backdrop-filter: blur(8px);
 }
 
 .experience-content {
-  padding: 30px 18px 24px;
+  padding: 30px 18px;
 }
 
 .experience-page {
-  position: relative;
   background: var(--paper);
   padding: clamp(22px, 5vw, 40px);
   border-radius: 15px;
@@ -382,36 +360,36 @@ dialog::backdrop {
 }
 
 dialog[open] .experience-page {
-  animation: pageOpen .45s ease;
+  animation: arrive .4s ease;
 }
 
-.experience-top,
-.experience-bottom {
+.row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
   font: 12px monospace;
   text-transform: uppercase;
-  letter-spacing: .6px;
 }
 
-.experience-page button {
-  border: none;
-  padding: 11px 17px;
+.pill {
+  display: inline-block;
+  padding: 12px 18px;
   background: var(--ink);
   color: white;
   border-radius: 50px;
   font-size: 14px;
+  font-weight: bold;
   transition: .3s;
 }
 
-.experience-page button:hover {
+.pill:hover {
   background: var(--blue);
+  transform: translateY(-3px);
 }
 
 #experienceDetails {
-  min-height: 280px;
+  min-height: 275px;
   padding: 30px 0;
   margin: 20px 0;
   border-top: 1px solid var(--line);
@@ -420,8 +398,6 @@ dialog[open] .experience-page {
 
 #experienceDetails h2 {
   font-size: clamp(32px, 5vw, 52px);
-  line-height: 1;
-  letter-spacing: -.055em;
   margin-bottom: 18px;
 }
 
@@ -432,7 +408,6 @@ dialog[open] .experience-page {
 }
 
 #experienceDetails small {
-  display: block;
   font: 13px monospace;
   color: #626262;
 }
@@ -440,11 +415,9 @@ dialog[open] .experience-page {
 #experienceDetails p {
   margin-top: 20px;
   font-size: 16px;
-  line-height: 1.6;
 }
 
-.experience-progress {
-  width: 100%;
+.progress {
   height: 4px;
   background: #e6e6dc;
   border-radius: 20px;
@@ -454,9 +427,8 @@ dialog[open] .experience-page {
 
 #progressBar {
   height: 100%;
-  width: 10%;
   background: var(--sky);
-  transition: width .4s ease;
+  transition: width .4s;
 }
 
 /* ABOUT */
@@ -505,7 +477,6 @@ dialog[open] .experience-page {
 .video-description {
   max-width: 500px;
   font-size: 17px;
-  color: #ffffffed;
   margin-bottom: 38px;
 }
 
@@ -515,119 +486,87 @@ dialog[open] .experience-page {
   align-items: stretch;
   gap: 22px;
   max-width: 930px;
-  margin: 0 auto;
+  margin: auto;
 }
 
 .reel-card {
   display: flex;
   flex-direction: column;
-  position: relative;
   min-width: 0;
   background: var(--paper);
   color: var(--ink);
   border-radius: 18px;
   padding: 10px;
   overflow: hidden;
-  transition: transform .35s, box-shadow .35s;
+  transition: .35s;
   box-shadow: 0 10px 24px #00000020;
 }
 
 .reel-card:hover {
-  transform: translateY(-5px);
+  transform: translateY(-6px);
   box-shadow: 0 18px 35px #00000030;
 }
 
-.reel-card.featured {
+.reel-card:first-child {
   background: #fff5cd;
 }
 
 .reel-frame {
   position: relative;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   width: 100%;
   aspect-ratio: 9 / 16;
   border-radius: 12px;
   overflow: hidden;
-  background: #18181a;
+  background: #232326;
 }
 
 .reel-frame iframe {
   display: block;
   width: 100%;
   height: 100%;
+  min-height: 0;
   border: none;
 }
-
-/* HORIZONTAL VIDEO */
 
 .reel-frame.landscape {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 20px;
-  background: #232326;
+  gap: 24px;
+  color: white;
 }
 
-.landscape-player {
-  position: relative;
+.landscape iframe {
+  flex: none;
   width: 100%;
+  height: auto;
   aspect-ratio: 16 / 9;
-  flex-shrink: 0;
-  background: #111;
-}
-
-.landscape-player iframe {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: none;
 }
 
 .featured-heading {
   text-align: center;
-  color: white;
 }
 
 .featured-heading small {
   font: 11px monospace;
   letter-spacing: 2px;
-  color: #d7d7d7;
 }
 
 .featured-heading strong {
   display: block;
   color: var(--yellow);
-  font-size: clamp(48px, 6vw, 82px);
+  font-size: clamp(50px, 6vw, 82px);
   line-height: 1;
   letter-spacing: -.075em;
   margin-top: 8px;
 }
 
 .featured-caption {
-  color: white;
   font: 11px monospace;
-  text-transform: uppercase;
   letter-spacing: 2px;
-  text-align: center;
+  text-transform: uppercase;
 }
-
-/* INSTAGRAM */
-
-.instagram-frame {
-  background: white;
-}
-
-.instagram-frame iframe {
-  width: 100%;
-  height: 100%;
-  border: none;
-  background: white;
-}
-
-/* VIDEO TEXT */
 
 .reel-info {
   display: flex;
@@ -657,7 +596,7 @@ dialog[open] .experience-page {
   justify-content: space-between;
   gap: 5px;
   margin-top: auto;
-  padding: 11px 15px;
+  padding: 12px 15px;
   border-radius: 50px;
   background: var(--ink);
   color: white;
@@ -672,182 +611,327 @@ dialog[open] .experience-page {
 
 .reel-link span {
   font-size: 19px;
-  transition: .3s;
 }
 
-.reel-link:hover span {
-  transform: translate(3px, -3px);
+/* RESULTS & ANALYTICS */
+
+.results-title {
+  margin-bottom: 22px;
 }
 
-/* RESULTS */
-
-.results-heading {
-  margin-bottom: 45px;
+.results-intro {
+  max-width: 540px;
+  margin-bottom: 35px;
+  font-size: 18px;
 }
 
-.stats {
-  display: flex;
-  justify-content: center;
-  gap: 20px;
-  flex-wrap: wrap;
+.impact-hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--navy);
+  border-radius: 25px;
+  padding: clamp(25px, 5vw, 58px);
+  color: white;
+  margin-bottom: 25px;
 }
 
-.stat {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  width: clamp(130px, 17vw, 185px);
-  aspect-ratio: 1;
+.impact-hero::before {
+  content: "";
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  right: -120px;
+  top: -160px;
+  border: 65px solid #ffffff08;
   border-radius: 50%;
-  background: #dceeff;
-  color: var(--ink);
-  padding: 15px;
-  text-align: center;
-  transition: .4s;
+  pointer-events: none;
 }
 
-.stat:nth-child(2) {
+.impact-label {
+  display: inline-block;
+  padding: 9px 16px;
   background: var(--yellow);
-  transform: rotate(-7deg);
+  color: var(--ink);
+  font: bold 12px monospace;
+  letter-spacing: 1px;
+  border-radius: 50px;
+  text-transform: uppercase;
 }
 
-.stat:hover {
-  transform: rotate(5deg) scale(1.08);
+.impact-number {
+  display: block;
+  color: var(--yellow);
+  font-size: clamp(80px, 15vw, 185px);
+  line-height: .95;
+  letter-spacing: -.085em;
+  font-weight: 800;
+  margin: 28px 0 12px;
 }
 
-.stat strong {
-  font-size: clamp(34px, 5vw, 58px);
-  line-height: 1;
-  letter-spacing: -.075em;
+.impact-hero h3 {
+  font-size: clamp(27px, 4vw, 48px);
+  line-height: 1.05;
+  letter-spacing: -.055em;
 }
 
-.stat span {
-  font-size: 13px;
-  margin-top: 10px;
+.impact-hero p {
+  margin-top: 18px;
+  color: #d7e8f5;
 }
 
-.results-grid {
+.impact-stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin: 35px 0;
+  padding-top: 28px;
+  border-top: 1px solid #ffffff40;
+}
+
+.impact-stat strong {
+  display: block;
+  font-size: clamp(27px, 4vw, 48px);
+  color: white;
+  line-height: 1;
+  letter-spacing: -.065em;
+}
+
+.impact-stat span {
+  display: block;
+  font-size: 14px;
+  margin-top: 10px;
+  color: #d7e8f5;
+}
+
+.report-date {
+  display: block;
+  font: 11px monospace;
+  letter-spacing: .6px;
+  margin-top: 18px;
+  opacity: .8;
+}
+
+.report-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 22px;
-  margin-top: 50px;
+  margin-bottom: 25px;
 }
 
-.result-card {
+.report-card {
+  display: flex;
+  flex-direction: column;
   background: white;
+  padding: clamp(20px, 3vw, 32px);
+  border-radius: 22px;
   border: 1px solid #00000015;
-  border-radius: 18px;
-  overflow: hidden;
-  box-shadow: 0 10px 25px #00000008;
+  box-shadow: 0 10px 25px #00000006;
   transition: .4s;
+  min-width: 0;
 }
 
-.result-card:hover {
-  transform: translateY(-7px);
+.report-card:hover {
+  transform: translateY(-6px);
   box-shadow: 0 18px 35px #00000015;
 }
 
-.result-image {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  background: #e8f3fb;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
+.report-card:nth-child(2),
+.report-card:nth-child(3) {
+  background: #e2f3ff;
 }
 
-.result-image button {
+.report-tag {
+  display: inline-block;
+  width: fit-content;
+  background: var(--ink);
+  color: white;
+  padding: 7px 13px;
+  border-radius: 40px;
+  font: 11px monospace;
+  text-transform: uppercase;
+  letter-spacing: .7px;
+}
+
+.report-number {
   display: block;
+  color: var(--blue);
+  font-size: clamp(50px, 6.5vw, 85px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -.08em;
+  margin: 25px 0 10px;
+}
+
+.report-card h3 {
+  font-size: 26px;
+  line-height: 1.1;
+  letter-spacing: -.055em;
+  margin-bottom: 15px;
+}
+
+.growth {
+  display: inline-block;
+  width: fit-content;
+  padding: 7px 13px;
+  border-radius: 50px;
+  background: #d7f3df;
+  color: #146137;
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 19px;
+}
+
+.report-card p {
+  font-size: 15px;
+  margin-bottom: 18px;
+}
+
+.report-card .report-date {
+  margin: 4px 0 18px;
+}
+
+.report-media {
+  display: block;
+  margin-top: auto;
   width: 100%;
-  height: 100%;
-  border: 0;
-  background: transparent;
   padding: 0;
+  background: transparent;
+  text-align: left;
   cursor: zoom-in;
+  color: inherit;
 }
 
-.result-image img {
+.report-media img {
   display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
+  background: white;
+  border-radius: 12px;
+  border: 1px solid #00000010;
+  transition: .3s;
+}
+
+.report-media:hover img {
+  transform: scale(1.015);
+}
+
+.view-report {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: bold;
+  margin-top: 14px;
+  border-bottom: 1px solid currentColor;
+}
+
+.impact-hero .report-media {
+  margin-top: 28px;
+}
+
+/* ADVERTISING RESULTS */
+
+.ads-section {
+  display: grid;
+  grid-template-columns: 1.4fr .8fr;
+  gap: 35px;
+  align-items: center;
+  background: var(--yellow);
+  border-radius: 25px;
+  padding: clamp(24px, 5vw, 55px);
+  margin-top: 25px;
+}
+
+.ads-section h3 {
+  font-size: clamp(30px, 4vw, 50px);
+  line-height: 1;
+  letter-spacing: -.065em;
+  margin-top: 22px;
+}
+
+.ads-price {
+  display: block;
+  font-size: clamp(80px, 11vw, 145px);
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -.085em;
+  margin: 25px 0 10px;
+}
+
+.ads-section p {
+  margin-top: 15px;
+  max-width: 450px;
+}
+
+.ads-highlight {
+  display: inline-block;
+  background: var(--ink);
+  color: white;
+  padding: 11px 17px;
+  border-radius: 50px;
+  font-size: 15px;
+  font-weight: bold;
+  margin-top: 22px;
+}
+
+.ad-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin-top: 30px;
+  border-top: 1px solid #00000030;
+  padding-top: 25px;
+}
+
+.ad-metrics strong {
+  display: block;
+  font-size: 32px;
+  line-height: 1;
+  letter-spacing: -.06em;
+}
+
+.ad-metrics small {
+  font-size: 12px;
+}
+
+.ads-section .report-media img {
+  max-height: 440px;
   object-fit: contain;
 }
 
-.result-placeholder {
-  text-align: center;
-  color: var(--blue);
-  font: 12px monospace;
-  letter-spacing: 1px;
+.ads-section .report-media {
+  margin: auto;
 }
 
-.result-placeholder span {
-  display: block;
-  font-family: Arial, sans-serif;
-  font-size: 52px;
-  margin-bottom: 12px;
-}
-
-.result-info {
-  padding: 22px;
-}
-
-.result-info small {
-  font: 11px monospace;
-  text-transform: uppercase;
-  color: var(--blue);
-  letter-spacing: 1px;
-}
-
-.result-info h3 {
-  font-size: 27px;
-  line-height: 1.1;
-  letter-spacing: -.055em;
-  margin: 10px 0;
-}
-
-.result-info p {
-  font-size: 14px;
+.results-note {
+  font: 12px/1.6 monospace;
   color: #656565;
+  margin-top: 24px;
 }
 
-.result-info a {
-  display: inline-block;
-  margin-top: 13px;
-  color: var(--blue);
-  font-size: 14px;
-  font-weight: bold;
-}
-
-/* IMAGE PREVIEW */
+/* FULL SCREEN IMAGE */
 
 #imageDialog {
-  width: fit-content;
-  max-width: 94vw;
+  width: min(96vw, 1500px);
+  max-width: 96vw;
   background: white;
-  padding: 14px;
+  padding: 16px;
   border-radius: 18px;
 }
 
 #imageDialog img {
   display: block;
-  max-height: 78vh;
-  max-width: 87vw;
+  width: 100%;
+  max-height: 72dvh;
   object-fit: contain;
+  margin: 15px auto;
 }
 
-.image-close {
-  display: block;
-  margin: 0 0 12px auto;
-  border: none;
-  border-radius: 50%;
-  background: var(--ink);
-  color: white;
-  width: 38px;
-  height: 38px;
-  font-size: 22px;
+#imageDialog .row {
+  gap: 8px;
+}
+
+#imageDialog a {
+  color: var(--blue);
+  font-weight: bold;
 }
 
 /* CONTACT */
@@ -892,20 +976,6 @@ footer a:hover {
 
 }
 
-@keyframes pageOpen {
-
-  from {
-    opacity: 0;
-    transform: translateY(40px) rotate(-5deg) scale(.92);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0) rotate(0deg) scale(1);
-  }
-
-}
-
 .reveal {
   opacity: 0;
   transform: translateY(35px);
@@ -923,11 +993,6 @@ footer a:hover {
 @media (max-width: 950px) {
 
   .reels-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
-  }
-
-  .results-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 18px;
   }
@@ -1011,12 +1076,21 @@ footer a:hover {
     margin-bottom: 70px;
   }
 
-  .result-info {
-    padding: 16px;
+  .report-grid {
+    grid-template-columns: 1fr;
   }
 
-  .result-info h3 {
-    font-size: 23px;
+  .ads-section {
+    grid-template-columns: 1fr;
+  }
+
+  .impact-stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+  }
+
+  .ads-section .report-media {
+    max-width: 290px;
   }
 
 }
@@ -1044,11 +1118,6 @@ footer a:hover {
     margin: auto;
   }
 
-  .results-grid {
-    grid-template-columns: 1fr;
-    gap: 22px;
-  }
-
   .paper small {
     font-size: 10px;
     margin-bottom: 7px;
@@ -1058,33 +1127,30 @@ footer a:hover {
     font-size: 18px;
   }
 
-  .paper p {
-    font-size: 12px;
-  }
-
-  .video-description {
+  .video-description,
+  .results-intro {
     font-size: 15px;
   }
 
-  .stat {
-    width: 130px;
+  .impact-number {
+    font-size: clamp(72px, 20vw, 110px);
   }
 
-  .stat strong {
-    font-size: 38px;
+  .impact-stat strong {
+    font-size: 29px;
   }
 
-  .stat span {
+  .impact-stat span {
     font-size: 12px;
   }
 
-  .experience-page button {
-    font-size: 13px;
-    padding: 10px 14px;
+  .report-number {
+    font-size: 60px;
   }
 
-  #experienceDetails {
-    min-height: 270px;
+  .pill {
+    font-size: 13px;
+    padding: 10px 14px;
   }
 
   #experienceDetails p {
@@ -1120,7 +1186,7 @@ footer a:hover {
 
 <header>
 
-  <nav aria-label="Main navigation">
+  <nav>
 
     <a href="#top">Elene Zakariadze</a>
 
@@ -1163,53 +1229,38 @@ footer a:hover {
       <div class="folder-back"></div>
 
       <div class="paper paper-one" aria-hidden="true">
-
         <small>WORK EXPERIENCE / 05</small>
         <strong>Webapp &amp; Bookinghub</strong>
-        <p>Social Media Manager</p>
-
       </div>
 
       <div class="paper paper-two" aria-hidden="true">
-
         <small>WORK EXPERIENCE / 04</small>
         <strong>Skyprint</strong>
-        <p>Social Media Manager</p>
-
       </div>
 
       <div class="paper paper-three" aria-hidden="true">
-
         <small>WORK EXPERIENCE / 03</small>
         <strong>TV Pirveli</strong>
-        <p>Social Media &amp; Multimedia Manager</p>
-
       </div>
 
       <div class="paper paper-four" aria-hidden="true">
-
         <small>WORK EXPERIENCE / 02</small>
         <strong>TV Pirveli</strong>
-        <p>Social Media Manager</p>
-
       </div>
 
       <div class="paper paper-five" aria-hidden="true">
-
         <small>WORK EXPERIENCE / 01</small>
         <strong>English Language School SK</strong>
         <p>Digital Marketer</p>
-
       </div>
 
       <div class="folder-front"></div>
 
       <button
-        type="button"
         class="folder-button"
+        type="button"
         onclick="openExperience()"
-        aria-haspopup="dialog"
-        aria-controls="experienceDialog">
+        aria-haspopup="dialog">
 
         <span class="open-label">
           Work experience ↗
@@ -1261,14 +1312,13 @@ footer a:hover {
       <p>
         My background in journalism shapes the way I tell
         stories. I develop content strategies, write copy,
-        shoot and edit videos, and turn ideas into content
-        that connects with people.
+        shoot and edit videos, and manage paid campaigns.
       </p>
 
       <p>
-        I track reach, engagement and watch time to
-        understand what audiences enjoy and what to
-        create next.
+        I use audience insights, engagement and watch time
+        to make creative decisions and improve content
+        performance.
       </p>
 
     </div>
@@ -1289,9 +1339,7 @@ footer a:hover {
   </div>
 
   <div class="folder-tab">
-
     Video portfolio
-
   </div>
 
   <div class="blue-block">
@@ -1306,350 +1354,7 @@ footer a:hover {
 
     </p>
 
-    <div class="reels-grid">
-
-      <!-- VIDEO 01 — PIRVELI STUDIA -->
-
-      <article class="reel-card featured">
-
-        <div class="reel-frame landscape">
-
-          <div class="featured-heading">
-
-            <small>★ FEATURED VIDEO</small>
-            <strong>1M</strong>
-
-          </div>
-
-          <div class="landscape-player">
-
-            <iframe
-              src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1470770998087278%2F&amp;show_text=false&amp;width=560&amp;height=315"
-              title="Pirveli Studia — 1 million views"
-              loading="lazy"
-              allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-              allowfullscreen>
-            </iframe>
-
-          </div>
-
-          <div class="featured-caption">
-
-            1 Million Views
-
-          </div>
-
-        </div>
-
-        <div class="reel-info">
-
-          <small>01 / FACEBOOK REELS</small>
-
-          <h3>Pirveli Studia</h3>
-
-          <a class="reel-link"
-             href="https://www.facebook.com/reel/1470770998087278/"
-             target="_blank"
-             rel="noopener noreferrer">
-
-            Watch on Facebook
-            <span>↗</span>
-
-          </a>
-
-        </div>
-
-      </article>
-
-      <!-- VIDEO 02 — INSTAGRAM -->
-
-      <article class="reel-card">
-
-        <div class="reel-frame instagram-frame">
-
-          <iframe
-            src="https://www.instagram.com/reel/De6ZevPidME/embed/"
-            title="Instagram Reel"
-            loading="lazy"
-            allow="autoplay; encrypted-media; picture-in-picture; web-share"
-            allowfullscreen>
-          </iframe>
-
-        </div>
-
-        <div class="reel-info">
-
-          <small>02 / INSTAGRAM</small>
-
-          <h3>Instagram Reel</h3>
-
-          <a class="reel-link"
-             href="https://www.instagram.com/reel/De6ZevPidME/"
-             target="_blank"
-             rel="noopener noreferrer">
-
-            Watch on Instagram
-            <span>↗</span>
-
-          </a>
-
-        </div>
-
-      </article>
-
-      <!-- VIDEO 03 — ZMNA -->
-
-      <article class="reel-card">
-
-        <div class="reel-frame">
-
-          <iframe
-            src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1078618751488551%2F&amp;show_text=false&amp;width=320&amp;height=569"
-            title="Zmna"
-            loading="lazy"
-            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-            allowfullscreen>
-          </iframe>
-
-        </div>
-
-        <div class="reel-info">
-
-          <small>03 / FACEBOOK REELS</small>
-
-          <h3>Zmna</h3>
-
-          <a class="reel-link"
-             href="https://www.facebook.com/reel/1078618751488551/"
-             target="_blank"
-             rel="noopener noreferrer">
-
-            Watch on Facebook
-            <span>↗</span>
-
-          </a>
-
-        </div>
-
-      </article>
-
-      <!-- VIDEO 04 — SK -->
-
-      <article class="reel-card">
-
-        <div class="reel-frame">
-
-          <iframe
-            src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1719835923026273%2F&amp;show_text=false&amp;width=320&amp;height=569"
-            title="English Language School SK"
-            loading="lazy"
-            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-            allowfullscreen>
-          </iframe>
-
-        </div>
-
-        <div class="reel-info">
-
-          <small>04 / FACEBOOK REELS</small>
-
-          <h3>English School SK</h3>
-
-          <a class="reel-link"
-             href="https://www.facebook.com/reel/1719835923026273/"
-             target="_blank"
-             rel="noopener noreferrer">
-
-            Watch on Facebook
-            <span>↗</span>
-
-          </a>
-
-        </div>
-
-      </article>
-
-      <!-- VIDEO 05 — SKYPRINT -->
-
-      <article class="reel-card">
-
-        <div class="reel-frame">
-
-          <iframe
-            src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1206595611457297%2F&amp;show_text=false&amp;width=320&amp;height=569"
-            title="Skyprint App"
-            loading="lazy"
-            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-            allowfullscreen>
-          </iframe>
-
-        </div>
-
-        <div class="reel-info">
-
-          <small>05 / FACEBOOK REELS</small>
-
-          <h3>Skyprint App</h3>
-
-          <a class="reel-link"
-             href="https://www.facebook.com/reel/1206595611457297/"
-             target="_blank"
-             rel="noopener noreferrer">
-
-            Watch on Facebook
-            <span>↗</span>
-
-          </a>
-
-        </div>
-
-      </article>
-
-      <!-- VIDEO 06 -->
-
-      <article class="reel-card">
-
-        <div class="reel-frame">
-
-          <iframe
-            src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F2407559466243516%2F&amp;show_text=false&amp;width=320&amp;height=569"
-            title="Facebook Reel 06"
-            loading="lazy"
-            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-            allowfullscreen>
-          </iframe>
-
-        </div>
-
-        <div class="reel-info">
-
-          <small>06 / FACEBOOK REELS</small>
-
-          <h3>Short-form video</h3>
-
-          <a class="reel-link"
-             href="https://www.facebook.com/reel/2407559466243516/"
-             target="_blank"
-             rel="noopener noreferrer">
-
-            Watch on Facebook
-            <span>↗</span>
-
-          </a>
-
-        </div>
-
-      </article>
-
-      <!-- VIDEO 07 -->
-
-      <article class="reel-card">
-
-        <div class="reel-frame">
-
-          <iframe
-            src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1188411023456218%2F&amp;show_text=false&amp;width=320&amp;height=569"
-            title="Facebook Reel 07"
-            loading="lazy"
-            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-            allowfullscreen>
-          </iframe>
-
-        </div>
-
-        <div class="reel-info">
-
-          <small>07 / FACEBOOK REELS</small>
-
-          <h3>Short-form video</h3>
-
-          <a class="reel-link"
-             href="https://www.facebook.com/reel/1188411023456218/"
-             target="_blank"
-             rel="noopener noreferrer">
-
-            Watch on Facebook
-            <span>↗</span>
-
-          </a>
-
-        </div>
-
-      </article>
-
-      <!-- VIDEO 08 -->
-
-      <article class="reel-card">
-
-        <div class="reel-frame">
-
-          <iframe
-            src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Fshare%2Fv%2F14wGgM9nHph%2F&amp;show_text=false&amp;width=320&amp;height=569"
-            title="Facebook Video 08"
-            loading="lazy"
-            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-            allowfullscreen>
-          </iframe>
-
-        </div>
-
-        <div class="reel-info">
-
-          <small>08 / FACEBOOK VIDEO</small>
-
-          <h3>Video content</h3>
-
-          <a class="reel-link"
-             href="https://www.facebook.com/share/v/14wGgM9nHph/"
-             target="_blank"
-             rel="noopener noreferrer">
-
-            Watch on Facebook
-            <span>↗</span>
-
-          </a>
-
-        </div>
-
-      </article>
-
-      <!-- VIDEO 09 — MEAMA -->
-
-      <article class="reel-card">
-
-        <div class="reel-frame">
-
-          <iframe
-            src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F385155037702051%2F&amp;show_text=false&amp;width=320&amp;height=569"
-            title="Meama"
-            loading="lazy"
-            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-            allowfullscreen>
-          </iframe>
-
-        </div>
-
-        <div class="reel-info">
-
-          <small>09 / EARLIER WORK</small>
-
-          <h3>Meama</h3>
-
-          <a class="reel-link"
-             href="https://www.facebook.com/reel/385155037702051/"
-             target="_blank"
-             rel="noopener noreferrer">
-
-            Watch on Facebook
-            <span>↗</span>
-
-          </a>
-
-        </div>
-
-      </article>
-
-    </div>
+    <div class="reels-grid" id="videoGrid"></div>
 
   </div>
 
@@ -1666,250 +1371,371 @@ footer a:hover {
 
   </div>
 
-  <div class="split results-heading">
+  <h2 class="results-title">
+    The numbers<br>behind my work.
+  </h2>
 
-    <h2>Reach &amp;<br>growth.</h2>
+  <p class="results-intro">
 
-    <div class="stats">
+    Selected results from the social media accounts
+    I’ve worked on, covering organic content,
+    audience engagement and paid advertising.
 
-      <div class="stat">
+  </p>
 
-        <strong>+300%</strong>
-        <span>Increase in views</span>
+  <!-- 2 BILLION VIEWS -->
+
+  <article class="impact-hero">
+
+    <span class="impact-label">
+      ★ Featured results
+    </span>
+
+    <strong class="impact-number counter"
+            data-value="2.02"
+            data-decimals="2"
+            data-suffix="B">
+      2.02B
+    </strong>
+
+    <h3>Facebook content views.</h3>
+
+    <p>
+      2,022,264,552 total views, with more than
+      99.9% coming from organic distribution.
+    </p>
+
+    <div class="impact-stats">
+
+      <div class="impact-stat">
+
+        <strong class="counter"
+                data-value="461.4"
+                data-decimals="1"
+                data-suffix="M">
+          461.4M
+        </strong>
+
+        <span>3-second video views</span>
 
       </div>
 
-      <a class="stat"
-         href="https://www.facebook.com/reel/1470770998087278/"
-         target="_blank"
-         rel="noopener noreferrer">
+      <div class="impact-stat">
 
-        <strong>1M</strong>
-        <span>Video views ↗</span>
+        <strong class="counter"
+                data-value="21.2"
+                data-decimals="1"
+                data-suffix="M">
+          21.2M
+        </strong>
 
-      </a>
+        <span>Content interactions</span>
+
+      </div>
+
+      <div class="impact-stat">
+
+        <strong>+464%</strong>
+
+        <span>Growth in interactions</span>
+
+      </div>
 
     </div>
 
-  </div>
+    <small class="report-date">
+      MAY 26, 2025 — DECEMBER 25, 2026
+    </small>
 
-  <div class="results-grid">
+    <button class="report-media"
+            type="button"
+            onclick="openReport(0)">
 
-    <!-- SCREENSHOT 01 -->
+      <img src="media/1.png"
+           alt="Facebook analytics showing 2.02 billion views"
+           loading="lazy">
 
-    <article class="result-card">
+      <span class="view-report">
+        View original report ↗
+      </span>
 
-      <div class="result-image">
+    </button>
 
-        <button type="button"
-                onclick="openImage(this.querySelector('img'))">
+  </article>
 
-          <img src="media/analytics-1.jpg"
-               alt="Facebook Reel with one million views"
-               loading="lazy">
+  <!-- ANALYTICS GRID -->
 
-        </button>
+  <div class="report-grid">
 
-        <div class="result-placeholder" hidden>
+    <!-- 103.7 MILLION -->
 
-          <span>1M</span>
-          VIDEO VIEWS
+    <article class="report-card">
 
-        </div>
+      <span class="report-tag">
+        01 / Content growth
+      </span>
 
-      </div>
+      <strong class="report-number counter"
+              data-value="103.7"
+              data-decimals="1"
+              data-suffix="M">
+        103.7M
+      </strong>
 
-      <div class="result-info">
+      <h3>Content views</h3>
 
-        <small>Facebook Reels</small>
+      <span class="growth">
+        ↑ 756.7% growth in views
+      </span>
 
-        <h3>1 Million Views</h3>
+      <p>
+        102.5 million organic views, 1.2 million
+        content interactions and nearly 2.9 million viewers.
+      </p>
 
-        <p>Short-form video performance</p>
+      <small class="report-date">
+        NOV 25, 2025 — DEC 25, 2026
+      </small>
 
-        <a href="https://www.facebook.com/reel/1470770998087278/"
-           target="_blank"
-           rel="noopener noreferrer">
+      <button class="report-media"
+              type="button"
+              onclick="openReport(1)">
 
-          Watch the video ↗
+        <img src="media/2.png"
+             alt="103.7 million Facebook content views"
+             loading="lazy">
 
-        </a>
+        <span class="view-report">
+          View original report ↗
+        </span>
 
-      </div>
-
-    </article>
-
-    <!-- SCREENSHOT 02 -->
-
-    <article class="result-card">
-
-      <div class="result-image">
-
-        <button type="button"
-                onclick="openImage(this.querySelector('img'))">
-
-          <img src="media/analytics-2.jpg"
-               alt="Facebook audience reach"
-               loading="lazy">
-
-        </button>
-
-        <div class="result-placeholder" hidden>
-
-          <span>↗</span>
-          AUDIENCE REACH
-
-        </div>
-
-      </div>
-
-      <div class="result-info">
-
-        <small>Facebook</small>
-        <h3>Audience reach</h3>
-        <p>Content visibility and discovery</p>
-
-      </div>
+      </button>
 
     </article>
 
-    <!-- SCREENSHOT 03 -->
+    <!-- 35.5 MILLION -->
 
-    <article class="result-card">
+    <article class="report-card">
 
-      <div class="result-image">
+      <span class="report-tag">
+        02 / Organic performance
+      </span>
 
-        <button type="button"
-                onclick="openImage(this.querySelector('img'))">
+      <strong class="report-number counter"
+              data-value="35.5"
+              data-decimals="1"
+              data-suffix="M">
+        35.5M
+      </strong>
 
-          <img src="media/analytics-3.jpg"
-               alt="Instagram engagement"
-               loading="lazy">
+      <h3>Organic views</h3>
 
-        </button>
+      <span class="growth">
+        ↑ 135.4% growth in views
+      </span>
 
-        <div class="result-placeholder" hidden>
+      <p>
+        100% organic distribution, with 15.6 million
+        three-second video views and 432,600 interactions.
+      </p>
 
-          <span>↗</span>
-          ENGAGEMENT
+      <small class="report-date">
+        NOV 25, 2025 — DEC 25, 2026
+      </small>
 
-        </div>
+      <button class="report-media"
+              type="button"
+              onclick="openReport(2)">
 
-      </div>
+        <img src="media/3.png"
+             alt="35.5 million organic Facebook views"
+             loading="lazy">
 
-      <div class="result-info">
+        <span class="view-report">
+          View original report ↗
+        </span>
 
-        <small>Instagram</small>
-        <h3>Engagement</h3>
-        <p>Likes, comments, shares and saves</p>
-
-      </div>
-
-    </article>
-
-    <!-- SCREENSHOT 04 -->
-
-    <article class="result-card">
-
-      <div class="result-image">
-
-        <button type="button"
-                onclick="openImage(this.querySelector('img'))">
-
-          <img src="media/analytics-4.jpg"
-               alt="Video performance analytics"
-               loading="lazy">
-
-        </button>
-
-        <div class="result-placeholder" hidden>
-
-          <span>▷</span>
-          VIDEO PERFORMANCE
-
-        </div>
-
-      </div>
-
-      <div class="result-info">
-
-        <small>Video analytics</small>
-        <h3>Video performance</h3>
-        <p>Views and audience retention</p>
-
-      </div>
+      </button>
 
     </article>
 
-    <!-- SCREENSHOT 05 -->
+    <!-- 33.6 MILLION -->
 
-    <article class="result-card">
+    <article class="report-card">
 
-      <div class="result-image">
+      <span class="report-tag">
+        03 / Audience engagement
+      </span>
 
-        <button type="button"
-                onclick="openImage(this.querySelector('img'))">
+      <strong class="report-number counter"
+              data-value="33.6"
+              data-decimals="1"
+              data-suffix="M">
+        33.6M
+      </strong>
 
-          <img src="media/analytics-5.jpg"
-               alt="Follower growth analytics"
-               loading="lazy">
+      <h3>Total views</h3>
 
-        </button>
+      <span class="growth">
+        ↑ 114.5% more interactions
+      </span>
 
-        <div class="result-placeholder" hidden>
+      <p>
+        29.9 million organic views, 3.7 million
+        paid views and 682,800 content interactions.
+        Total views increased by 81.7%.
+      </p>
 
-          <span>↗</span>
-          FOLLOWER GROWTH
+      <small class="report-date">
+        NOV 26, 2025 — DEC 25, 2026
+      </small>
 
-        </div>
+      <button class="report-media"
+              type="button"
+              onclick="openReport(3)">
 
-      </div>
+        <img src="media/4.png"
+             alt="33.6 million total views"
+             loading="lazy">
 
-      <div class="result-info">
+        <span class="view-report">
+          View original report ↗
+        </span>
 
-        <small>Social media</small>
-        <h3>Follower growth</h3>
-        <p>Audience development over time</p>
-
-      </div>
+      </button>
 
     </article>
 
-    <!-- SCREENSHOT 06 -->
+    <!-- 4.7 MILLION -->
 
-    <article class="result-card">
+    <article class="report-card">
 
-      <div class="result-image">
+      <span class="report-tag">
+        04 / 31-day performance
+      </span>
 
-        <button type="button"
-                onclick="openImage(this.querySelector('img'))">
+      <strong class="report-number counter"
+              data-value="4.7"
+              data-decimals="1"
+              data-suffix="M">
+        4.7M
+      </strong>
 
-          <img src="media/analytics-6.jpg"
-               alt="Advertising campaign results"
-               loading="lazy">
+      <h3>Organic views in 31 days</h3>
 
-        </button>
+      <span class="growth">
+        ↑ 21.2% more interactions
+      </span>
 
-        <div class="result-placeholder" hidden>
+      <p>
+        More than one million viewers and 77,200
+        interactions. Engagement increased while
+        total views declined by 11.9%.
+      </p>
 
-          <span>↗</span>
-          CAMPAIGN RESULTS
+      <small class="report-date">
+        NOV 25, 2026 — DEC 25, 2026
+      </small>
 
-        </div>
+      <button class="report-media"
+              type="button"
+              onclick="openReport(4)">
 
-      </div>
+        <img src="media/5.png"
+             alt="4.7 million organic views in 31 days"
+             loading="lazy">
 
-      <div class="result-info">
+        <span class="view-report">
+          View original report ↗
+        </span>
 
-        <small>Meta Ads</small>
-        <h3>Campaign results</h3>
-        <p>Paid advertising performance</p>
-
-      </div>
+      </button>
 
     </article>
 
   </div>
+
+  <!-- PAID ADVERTISING -->
+
+  <article class="ads-section">
+
+    <div>
+
+      <span class="report-tag">
+        05 / Meta advertising
+      </span>
+
+      <h3>
+        Turning views into conversations.
+      </h3>
+
+      <strong class="ads-price">
+        $0.13
+      </strong>
+
+      <h3>
+        Per conversation started.
+      </h3>
+
+      <p>
+        A messaging campaign that generated
+        355 conversations at an average cost
+        of just $0.13 each.
+      </p>
+
+      <div class="ads-highlight">
+        75% lower cost than similar ads
+      </div>
+
+      <p>
+        Meta’s benchmark for similar ads was
+        $0.53 per conversation.
+      </p>
+
+      <div class="ad-metrics">
+
+        <div>
+          <strong>355</strong>
+          <small>Conversations</small>
+        </div>
+
+        <div>
+          <strong>36,809</strong>
+          <small>Views</small>
+        </div>
+
+        <div>
+          <strong>22,449</strong>
+          <small>Viewers</small>
+        </div>
+
+      </div>
+
+    </div>
+
+    <button class="report-media"
+            type="button"
+            onclick="openReport(5)">
+
+      <img src="media/6.png"
+           alt="Meta advertising campaign results"
+           loading="lazy">
+
+      <span class="view-report">
+        View campaign results ↗
+      </span>
+
+    </button>
+
+  </article>
+
+  <p class="results-note">
+
+    Source — Meta Business Suite and Meta Ads.
+    Each report represents a separate performance
+    snapshot. Reporting periods may overlap.
+
+  </p>
 
 </section>
 
@@ -1931,16 +1757,12 @@ footer a:hover {
     <div class="copy">
 
       <p>
-
         Looking for someone to plan, shoot and edit
         your brand’s social media content?
-
       </p>
 
       <p>
-
         Let’s create something together.
-
       </p>
 
       <a class="contact-link"
@@ -1960,8 +1782,6 @@ footer a:hover {
 
 </main>
 
-<!-- FOOTER -->
-
 <footer>
 
   <div class="section-bar">
@@ -1976,7 +1796,7 @@ footer a:hover {
 
 </div>
 
-<!-- EXPERIENCE POPUP -->
+<!-- EXPERIENCE WINDOW -->
 
 <dialog id="experienceDialog"
         aria-label="Work experience">
@@ -1985,16 +1805,14 @@ footer a:hover {
 
     <div class="experience-page">
 
-      <div class="experience-top">
+      <div class="row">
 
         <span>Work experience</span>
 
-        <button type="button"
+        <button class="pill"
                 onclick="closeExperience()"
                 aria-label="Close">
-
           ✕
-
         </button>
 
       </div>
@@ -2003,28 +1821,22 @@ footer a:hover {
            aria-live="polite">
       </div>
 
-      <div class="experience-progress">
-
+      <div class="progress">
         <div id="progressBar"></div>
-
       </div>
 
-      <div class="experience-bottom">
+      <div class="row">
 
-        <button type="button"
+        <button class="pill"
                 onclick="changeExperience(-1)">
-
           ← Prev
-
         </button>
 
         <span id="pageNumber"></span>
 
-        <button type="button"
+        <button class="pill"
                 onclick="changeExperience(1)">
-
           Next →
-
         </button>
 
       </div>
@@ -2035,138 +1847,294 @@ footer a:hover {
 
 </dialog>
 
-<!-- SCREENSHOT POPUP -->
+<!-- ANALYTICS WINDOW -->
 
 <dialog id="imageDialog"
-        aria-label="Analytics screenshot">
+        aria-label="Analytics report">
 
-  <button type="button"
-          class="image-close"
-          onclick="document.getElementById('imageDialog').close()"
-          aria-label="Close">
+  <div class="row">
 
-    ×
+    <a id="fullSizeLink"
+       target="_blank"
+       rel="noopener noreferrer">
+      Full size ↗
+    </a>
 
-  </button>
+    <button class="pill"
+            onclick="document.getElementById('imageDialog').close()">
+      Close ✕
+    </button>
+
+  </div>
 
   <img id="fullImage" alt="Analytics screenshot">
+
+  <div class="row">
+
+    <button class="pill"
+            onclick="changeReport(-1)">
+      ← Prev
+    </button>
+
+    <span id="reportNumber"></span>
+
+    <button class="pill"
+            onclick="changeReport(1)">
+      Next →
+    </button>
+
+  </div>
 
 </dialog>
 
 <script>
 
-/* WORK EXPERIENCE DATA */
+/* ALL NINE VIDEOS */
+
+const videos = [
+
+  {
+    id: "1470770998087278",
+    title: "Pirveli Studia",
+    platform: "Facebook",
+    horizontal: true
+  },
+
+  {
+    id: "De6ZevPidME",
+    title: "Instagram Reel",
+    platform: "Instagram"
+  },
+
+  {
+    id: "1078618751488551",
+    title: "Zmna",
+    platform: "Facebook"
+  },
+
+  {
+    id: "1719835923026273",
+    title: "English Language School SK",
+    platform: "Facebook"
+  },
+
+  {
+    id: "1206595611457297",
+    title: "Skyprint App",
+    platform: "Facebook"
+  },
+
+  {
+    id: "2407559466243516",
+    title: "Short-form video",
+    platform: "Facebook"
+  },
+
+  {
+    id: "1188411023456218",
+    title: "Short-form video",
+    platform: "Facebook"
+  },
+
+  {
+    id: "644313768208184",
+    title: "Facebook Reel",
+    platform: "Facebook"
+  },
+
+  {
+    id: "385155037702051",
+    title: "Meama",
+    platform: "Facebook"
+  }
+
+];
+
+const videoGrid = document.getElementById("videoGrid");
+
+videos.forEach(function(video, index) {
+
+  const instagram = video.platform === "Instagram";
+
+  const originalURL = instagram
+    ? "https://www.instagram.com/reel/" + video.id + "/"
+    : "https://www.facebook.com/reel/" + video.id + "/";
+
+  const embedURL = instagram
+    ? originalURL + "embed/"
+    : "https://www.facebook.com/plugins/video.php?href="
+      + encodeURIComponent(originalURL)
+      + "&show_text=false&width="
+      + (video.horizontal ? 560 : 320)
+      + "&height="
+      + (video.horizontal ? 315 : 569);
+
+  const card = document.createElement("article");
+
+  card.className = "reel-card";
+
+  const frame = document.createElement("div");
+
+  frame.className = "reel-frame";
+
+  if (video.horizontal) {
+
+    frame.classList.add("landscape");
+
+    const featured = document.createElement("div");
+
+    featured.className = "featured-heading";
+
+    featured.innerHTML =
+      "<small>★ FEATURED VIDEO</small>" +
+      "<strong>1M</strong>";
+
+    frame.appendChild(featured);
+
+  }
+
+  const iframe = document.createElement("iframe");
+
+  iframe.src = embedURL;
+  iframe.title = video.title + " " + (index + 1);
+  iframe.loading = "lazy";
+  iframe.allowFullscreen = true;
+
+  iframe.allow =
+    "autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share";
+
+  frame.appendChild(iframe);
+
+  if (video.horizontal) {
+
+    const caption = document.createElement("div");
+
+    caption.className = "featured-caption";
+
+    caption.textContent = "1 Million Views";
+
+    frame.appendChild(caption);
+
+  }
+
+  const info = document.createElement("div");
+
+  info.className = "reel-info";
+
+  const label = document.createElement("small");
+
+  label.textContent =
+    String(index + 1).padStart(2, "0")
+    + " / "
+    + video.platform.toUpperCase();
+
+  const title = document.createElement("h3");
+
+  title.textContent = video.title;
+
+  const link = document.createElement("a");
+
+  link.className = "reel-link";
+
+  link.href = originalURL;
+
+  link.target = "_blank";
+
+  link.rel = "noopener noreferrer";
+
+  link.innerHTML =
+    "Watch on " + video.platform + " <span>↗</span>";
+
+  info.append(label, title, link);
+
+  card.append(frame, info);
+
+  videoGrid.appendChild(card);
+
+});
+
+/* EXPERIENCE DATA */
 
 const experiences = [
 
   {
     company: "English Language School SK",
-
     position: "Digital Marketer",
-
     date: "Sep 2026 – Present",
-
     description:
       "I manage the school’s social media accounts, develop editorial calendars, create content for prospective students and run Facebook and Instagram advertising campaigns."
   },
 
   {
     company: "TV Pirveli",
-
     position: "Social Media Manager — Entertainment",
-
     date: "Nov 2025 – Present",
-
     description:
-      "I manage social media for Dilis LIVE, Shuadghe LIVE and Pirveli Studio. I select and edit short videos, write captions and track audience engagement on Facebook and Instagram."
+      "I manage social media for Dilis LIVE, Shuadghe LIVE and Pirveli Studio. I select and edit videos, write captions and track engagement."
   },
 
   {
     company: "TV Pirveli",
-
-    position: "Social Media & Multimedia Manager — News and Current Affairs",
-
+    position: "Social Media & Multimedia Manager",
     date: "May 2025 – Present",
-
     description:
-      "I manage digital coverage of news and political programs, adapt interviews and live broadcasts for social media, coordinate daily publishing and analyze reach, engagement and watch time."
+      "I manage digital coverage of news and political programs, adapt interviews and live broadcasts for social media and analyze reach, engagement and watch time."
   },
 
   {
     company: "Skyprint",
-
     position: "Social Media Manager",
-
     date: "Dec 2025 – Mar 2026",
-
     description:
-      "I developed the social media strategy for an astrology application, planned daily content, wrote copy, edited photos and videos and prepared performance reports."
+      "I developed a social media strategy for an astrology application, planned daily content, edited photos and videos and prepared performance reports."
   },
 
   {
     company: "Webapp & Bookinghub",
-
     position: "Social Media Manager & Content Creator",
-
     date: "Nov 2024 – May 2025",
-
     description:
-      "I managed social accounts and communities, prepared editorial calendars and creative briefs, filmed and edited videos of events and training sessions and monitored content performance."
+      "I managed social accounts, developed creative briefs, filmed and edited videos and monitored content performance."
   },
 
   {
     company: "Dialogi",
-
     position: "Social Media Manager & Content Creator",
-
     date: "Nov 2024 – May 2025",
-
     description:
-      "I developed content strategies and created posts, graphics and videos for Facebook, Instagram, LinkedIn and TikTok. I collaborated on visual materials and reviewed content performance."
+      "I developed content strategies and created posts, graphics and videos for Facebook, Instagram, LinkedIn and TikTok."
   },
 
   {
     company: "Mtavari Arkhi",
-
-    position: "Social Media Manager — News and Current Affairs",
-
+    position: "Social Media Manager",
     date: "Feb 2022 – Nov 2024",
-
     description:
-      "I managed Facebook and YouTube live broadcasts for news bulletins and talk shows, published breaking news and collaborated with video editors and graphic designers."
+      "I managed Facebook and YouTube live broadcasts, published breaking news and collaborated with video editors and graphic designers."
   },
 
   {
     company: "Mtavari Arkhi",
-
     position: "Digital Journalist",
-
     date: "Sep 2021 – Feb 2022",
-
     description:
       "I monitored developing news stories and adapted television reports into digital articles for the newsroom website."
   },
 
   {
     company: "Georgian National University SEU",
-
     position: "Social Media Manager",
-
     date: "Sep 2018 – Sep 2020",
-
     description:
-      "I managed the university’s social media channels, covered academic and cultural events and contributed to the content strategy by tracking emerging digital trends."
+      "I managed university social media channels, covered academic and cultural events and contributed to content strategy."
   },
 
   {
     company: "Rustavi 2",
-
     position: "Digital Journalism Intern",
-
     date: "2018",
-
     description:
-      "I researched news stories and adapted television coverage for online publication, developing my skills in digital journalism and storytelling."
+      "I researched news stories and adapted television coverage for online publication."
   }
 
 ];
@@ -2175,17 +2143,6 @@ let currentExperience = 0;
 
 const experienceDialog =
   document.getElementById("experienceDialog");
-
-const experienceDetails =
-  document.getElementById("experienceDetails");
-
-const pageNumber =
-  document.getElementById("pageNumber");
-
-const progressBar =
-  document.getElementById("progressBar");
-
-/* OPEN EXPERIENCE FOLDER */
 
 function openExperience() {
 
@@ -2197,19 +2154,18 @@ function openExperience() {
 
 }
 
-/* CLOSE EXPERIENCE FOLDER */
-
 function closeExperience() {
 
   experienceDialog.close();
 
 }
 
-/* DISPLAY EXPERIENCE */
-
 function renderExperience() {
 
   const job = experiences[currentExperience];
+
+  const details =
+    document.getElementById("experienceDetails");
 
   const company = document.createElement("h2");
 
@@ -2227,25 +2183,22 @@ function renderExperience() {
 
   description.textContent = job.description;
 
-  experienceDetails.replaceChildren(
+  details.replaceChildren(
     company,
     position,
     date,
     description
   );
 
-  pageNumber.textContent =
+  document.getElementById("pageNumber").textContent =
     String(currentExperience + 1).padStart(2, "0")
-    + " / " +
-    String(experiences.length).padStart(2, "0");
+    + " / " + experiences.length;
 
-  progressBar.style.width =
+  document.getElementById("progressBar").style.width =
     ((currentExperience + 1) / experiences.length * 100)
     + "%";
 
 }
-
-/* CHANGE EXPERIENCE */
 
 function changeExperience(direction) {
 
@@ -2255,31 +2208,112 @@ function changeExperience(direction) {
 
   renderExperience();
 
+  animatePage(
+    document.getElementById("experienceDetails"),
+    direction
+  );
+
+}
+
+/* REPORT GALLERY */
+
+const reports = [
+
+  "media/1.png",
+  "media/2.png",
+  "media/3.png",
+  "media/4.png",
+  "media/5.png",
+  "media/6.png"
+
+];
+
+const reportTitles = [
+
+  "2.02 billion Facebook views",
+  "103.7 million content views",
+  "35.5 million organic views",
+  "33.6 million total views",
+  "4.7 million views in 31 days",
+  "Meta advertising campaign results"
+
+];
+
+let currentReport = 0;
+
+const imageDialog =
+  document.getElementById("imageDialog");
+
+function openReport(index) {
+
+  currentReport = index;
+
+  renderReport();
+
+  imageDialog.showModal();
+
+}
+
+function renderReport() {
+
+  const image = document.getElementById("fullImage");
+
+  image.src = reports[currentReport];
+
+  image.alt = reportTitles[currentReport];
+
+  document.getElementById("fullSizeLink").href =
+    reports[currentReport];
+
+  document.getElementById("reportNumber").textContent =
+    String(currentReport + 1).padStart(2, "0")
+    + " / 06";
+
+}
+
+function changeReport(direction) {
+
+  currentReport =
+    (currentReport + direction + reports.length)
+    % reports.length;
+
+  renderReport();
+
+  animatePage(
+    document.getElementById("fullImage"),
+    direction
+  );
+
+}
+
+/* PAGE ANIMATION */
+
+function animatePage(element, direction) {
+
   if (
+    element.animate &&
     !window.matchMedia(
       "(prefers-reduced-motion: reduce)"
-    ).matches &&
-    experienceDetails.animate
+    ).matches
   ) {
 
-    experienceDetails.animate(
+    element.animate(
 
       [
         {
           opacity: 0,
           transform:
-            "translateX(" + direction * 40 +
-            "px) rotate(" + direction * 2 + "deg)"
+            "translateX(" + direction * 30 + "px)"
         },
 
         {
           opacity: 1,
-          transform: "translateX(0) rotate(0deg)"
+          transform: "translateX(0)"
         }
       ],
 
       {
-        duration: 380,
+        duration: 350,
         easing: "ease-out"
       }
 
@@ -2289,21 +2323,147 @@ function changeExperience(direction) {
 
 }
 
-/* KEYBOARD NAVIGATION */
+/* ANIMATED NUMBERS */
 
-document.addEventListener("keydown", function(event) {
+function animateCounter(element) {
 
-  if (!experienceDialog.open) return;
+  const target = Number(element.dataset.value);
 
-  if (event.key === "ArrowRight") {
+  const decimals =
+    Number(element.dataset.decimals || 0);
 
-    changeExperience(1);
+  const suffix = element.dataset.suffix || "";
+
+  const duration = 1600;
+
+  let startTime = null;
+
+  function update(time) {
+
+    if (startTime === null) {
+      startTime = time;
+    }
+
+    const progress = Math.min(
+      (time - startTime) / duration,
+      1
+    );
+
+    const easing = 1 - Math.pow(1 - progress, 3);
+
+    const value = target * easing;
+
+    element.textContent =
+      value.toFixed(decimals) + suffix;
+
+    if (progress < 1) {
+
+      requestAnimationFrame(update);
+
+    } else {
+
+      element.textContent =
+        target.toFixed(decimals) + suffix;
+
+    }
 
   }
 
-  if (event.key === "ArrowLeft") {
+  requestAnimationFrame(update);
 
-    changeExperience(-1);
+}
+
+if (
+  "IntersectionObserver" in window &&
+  !window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches
+) {
+
+  const counterObserver =
+    new IntersectionObserver(function(entries) {
+
+      entries.forEach(function(entry) {
+
+        if (entry.isIntersecting) {
+
+          animateCounter(entry.target);
+
+          counterObserver.unobserve(entry.target);
+
+        }
+
+      });
+
+    }, {
+      threshold: .35
+    });
+
+  document.querySelectorAll(".counter").forEach(
+    function(counter) {
+
+      counterObserver.observe(counter);
+
+    }
+  );
+
+  const revealObserver =
+    new IntersectionObserver(function(entries) {
+
+      entries.forEach(function(entry) {
+
+        if (entry.isIntersecting) {
+
+          entry.target.classList.add("visible");
+
+          revealObserver.unobserve(entry.target);
+
+        }
+
+      });
+
+    }, {
+      threshold: .01,
+      rootMargin: "0px 0px 60px 0px"
+    });
+
+  document.querySelectorAll(
+    ".report-card, .impact-hero, .ads-section, .reel-card"
+  ).forEach(function(element) {
+
+    element.classList.add("reveal");
+
+    revealObserver.observe(element);
+
+  });
+
+}
+
+/* KEYBOARD CONTROLS */
+
+document.addEventListener("keydown", function(event) {
+
+  if (experienceDialog.open) {
+
+    if (event.key === "ArrowRight") {
+      changeExperience(1);
+    }
+
+    if (event.key === "ArrowLeft") {
+      changeExperience(-1);
+    }
+
+  }
+
+  if (imageDialog.open) {
+
+    if (event.key === "ArrowRight") {
+      changeReport(1);
+    }
+
+    if (event.key === "ArrowLeft") {
+      changeReport(-1);
+    }
 
   }
 
@@ -2311,76 +2471,56 @@ document.addEventListener("keydown", function(event) {
 
 /* MOBILE SWIPE */
 
-let touchStartX = 0;
-let touchStartY = 0;
-
-experienceDialog.addEventListener(
-
-  "touchstart",
-
-  function(event) {
-
-    touchStartX = event.changedTouches[0].screenX;
-
-    touchStartY = event.changedTouches[0].screenY;
-
-  },
-
-  { passive: true }
-
-);
-
-experienceDialog.addEventListener(
-
-  "touchend",
-
-  function(event) {
-
-    const touchEndX = event.changedTouches[0].screenX;
-
-    const touchEndY = event.changedTouches[0].screenY;
-
-    const distanceX = touchEndX - touchStartX;
-
-    const distanceY = touchEndY - touchStartY;
-
-    if (
-      Math.abs(distanceX) > 65 &&
-      Math.abs(distanceX) > Math.abs(distanceY)
-    ) {
-
-      changeExperience(distanceX < 0 ? 1 : -1);
-
-    }
-
-  },
-
-  { passive: true }
-
-);
-
-/* SCREENSHOT PREVIEW */
-
-function openImage(image) {
-
-  if (!image.naturalWidth) return;
-
-  const fullImage =
-    document.getElementById("fullImage");
-
-  fullImage.src = image.src;
-
-  fullImage.alt = image.alt;
-
-  document.getElementById("imageDialog").showModal();
-
-}
-
-/* CLOSE POPUPS */
-
 document.querySelectorAll("dialog").forEach(
-
   function(dialog) {
+
+    let startX = 0;
+    let startY = 0;
+
+    dialog.addEventListener(
+      "touchstart",
+      function(event) {
+
+        startX = event.changedTouches[0].clientX;
+
+        startY = event.changedTouches[0].clientY;
+
+      },
+      { passive: true }
+    );
+
+    dialog.addEventListener(
+      "touchend",
+      function(event) {
+
+        const differenceX =
+          event.changedTouches[0].clientX - startX;
+
+        const differenceY =
+          event.changedTouches[0].clientY - startY;
+
+        if (
+          Math.abs(differenceX) > 65 &&
+          Math.abs(differenceX) > Math.abs(differenceY)
+        ) {
+
+          const direction = differenceX < 0 ? 1 : -1;
+
+          if (dialog.id === "experienceDialog") {
+
+            changeExperience(direction);
+
+          } else {
+
+            changeReport(direction);
+
+          }
+
+        }
+
+      },
+      { passive: true }
+    );
 
     dialog.addEventListener("click", function(event) {
 
@@ -2393,92 +2533,29 @@ document.querySelectorAll("dialog").forEach(
     });
 
   }
-
 );
 
-/* SCREENSHOT PLACEHOLDERS */
+/* HIDE MISSING SCREENSHOTS */
 
-document.querySelectorAll(".result-image img").forEach(
-
+document.querySelectorAll(".report-media img").forEach(
   function(image) {
 
-    function showPlaceholder() {
+    function hideMissingImage() {
 
-      const container =
-        image.closest(".result-image");
-
-      container.querySelector("button").hidden = true;
-
-      container.querySelector(
-        ".result-placeholder"
-      ).hidden = false;
+      image.closest(".report-media").hidden = true;
 
     }
 
-    image.addEventListener("error", showPlaceholder);
+    image.addEventListener("error", hideMissingImage);
 
     if (image.complete && !image.naturalWidth) {
 
-      showPlaceholder();
+      hideMissingImage();
 
     }
 
   }
-
 );
-
-/* SCROLL ANIMATIONS */
-
-if (
-  "IntersectionObserver" in window &&
-  !window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches
-) {
-
-  const observer = new IntersectionObserver(
-
-    function(entries) {
-
-      entries.forEach(function(entry) {
-
-        if (entry.isIntersecting) {
-
-          entry.target.classList.add("visible");
-
-          observer.unobserve(entry.target);
-
-        }
-
-      });
-
-    },
-
-    {
-      threshold: 0.01,
-      rootMargin: "0px 0px 70px 0px"
-    }
-
-  );
-
-  document.querySelectorAll(
-    "main section:not(.hero)"
-  ).forEach(function(section) {
-
-    if (
-      section.getBoundingClientRect().top
-      >= window.innerHeight
-    ) {
-
-      section.classList.add("reveal");
-
-      observer.observe(section);
-
-    }
-
-  });
-
-}
 
 </script>
 
