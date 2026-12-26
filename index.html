@@ -134,46 +134,39 @@ h2 {
   border: 1px solid #ffffff4d;
   border-radius: 14px;
 }
-.folder-sheet {
-  position: absolute;
-  inset: 8% 11% 20%;
-  display: grid;
-  align-content: start;
-  gap: 7px;
-  padding: clamp(12px, 2.2vw, 28px);
-  border: 1px solid #d6d8c9;
-  border-radius: 10px;
-  background: var(--paper);
-  transform: rotate(-4deg);
-  transition: transform .55s cubic-bezier(.2, .8, .25, 1);
-  box-shadow: 0 3px 15px #132d4533;
-}
-.folder-sheet small { font: 12px monospace; }
-.folder-sheet a {
-  width: fit-content;
-  font-size: clamp(13px, 1.45vw, 20px);
-  font-weight: bold;
-  text-underline-offset: 3px;
-}
-.folder-sheet a:hover { color: var(--blue); }
-.folder-trigger {
-  position: absolute;
-  bottom: 8%;
-  left: 7%;
-  border: 0;
-  border-radius: 100px;
-  background: var(--ink);
-  color: white;
-  padding: 12px 17px;
-  font: 700 15px Arial, sans-serif;
-  cursor: pointer;
-  transition: background .2s, transform .2s;
-}
-.folder-trigger:hover { background: var(--blue); transform: translateY(-3px); }
-.folder-scene:hover .folder-sheet { transform: translateY(-8%) rotate(-6deg); }
-.folder-scene.is-open .folder-sheet { transform: translateY(-30%) rotate(-5deg); }
-.folder-scene.is-open .folder-front { transform: rotateX(-35deg) translateY(9px); }
 
+.folder-scene {margin-top:78px}
+.folder-front {top:35%}
+.sheet {
+ position:absolute;left:10%;width:80%;height:78%;top:11%;
+ border-radius:10px;padding:4% 5%;background:var(--paper);
+ border:1px solid #32323433;box-shadow:0 3px 12px #14233624;
+ transform:rotate(-4deg);transition:transform .45s;
+ font:bold clamp(16px,2vw,26px)/1.15 Arial;letter-spacing:-.045em;
+}
+.sheet small {display:block;font:11px monospace;letter-spacing:.05em;margin-bottom:7px;color:var(--blue)}
+.sheet:nth-child(2){transform:translate(-4%,-8%) rotate(-11deg);background:#f6edda}
+.sheet:nth-child(3){transform:translate(5%,-12%) rotate(9deg);background:#e1f2ff}
+.sheet:nth-child(4){transform:translate(1%,-6%) rotate(3deg)}
+.folder-scene:hover .sheet:nth-child(5){transform:translateY(-7%) rotate(-6deg)}
+.folder-trigger::after {content:"";position:absolute;inset:0}
+.folder-trigger {position:absolute;inset:0;width:100%;background:none;border:0;cursor:pointer;text-align:left}
+.folder-trigger span {position:absolute;bottom:9%;left:7%;border-radius:50px;padding:12px 17px;background:var(--ink);color:white;font:bold 15px Arial}
+.folder-trigger:hover span {background:var(--blue)}
+.folder-trigger b {position:absolute;right:7%;bottom:12%;font:12px monospace;color:#103756}
+dialog {border:0;padding:0;background:transparent;color:var(--ink);width:min(94vw,580px);max-height:94dvh}
+dialog::backdrop {background:#102335ae;backdrop-filter:blur(5px)}
+#book {padding:22px 15px 12px}
+.page {background:var(--paper);border-radius:13px;padding:clamp(20px,5vw,38px);box-shadow:0 12px 30px #10233530}
+#book .page {box-shadow:5px -6px #e1f2ff,10px -12px #fff9de,0 10px 0 var(--sky)}
+.row {display:flex;align-items:center;justify-content:space-between;gap:6px;font:12px monospace;text-transform:uppercase}
+.row button,.edit button {border:0;border-radius:30px;padding:10px 14px;color:white;background:var(--ink);font:bold 14px Arial;cursor:pointer}
+.row button:hover,.edit button:hover {background:var(--blue)}
+#entry {min-height:245px;padding:25px 0;border-block:1px solid var(--line);margin:15px 0}
+#entry h2 {font-size:clamp(30px,5vw,52px);letter-spacing:-.055em;line-height:1}
+#entry h3 {margin:14px 0 4px;line-height:1.2}
+#entry small {font:13px monospace}
+#entry p {margin-top:16px}
 .split {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -198,71 +191,6 @@ h2 {
   font: 12px monospace;
   text-transform: uppercase;
 }
-.projects {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  align-items: start;
-}
-details {
-  scroll-margin-top: 28px;
-  overflow: hidden;
-  border-radius: 10px;
-  background: var(--paper);
-  color: var(--ink);
-  transition: transform .25s, box-shadow .25s;
-}
-details:hover, details:focus-within {
-  transform: translateY(-5px);
-  box-shadow: 0 12px 24px #06224240;
-}
-summary { cursor: pointer; list-style: none; }
-summary::-webkit-details-marker { display: none; }
-summary:focus-visible { outline-offset: -5px; }
-.card-art {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  display: flex;
-  align-items: end;
-  min-height: 135px;
-  padding: 18px;
-  font-size: clamp(24px, 4vw, 51px);
-  line-height: .95;
-  font-weight: 800;
-  letter-spacing: -.06em;
-  background: var(--ink);
-  color: white;
-}
-.card-art::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  width: 55%;
-  aspect-ratio: 1;
-  right: -8%;
-  top: -45%;
-  border: 14px solid currentColor;
-  border-radius: 50%;
-  opacity: .21;
-  transition: transform .45s;
-}
-details:hover .card-art::after, details[open] .card-art::after {
-  transform: translate(-15%, 24%) scale(1.16);
-}
-#school .card-art { background: var(--paper); color: var(--ink); }
-#instagram .card-art { background: var(--sky); color: var(--ink); }
-.card-title {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 13px 15px;
-  font-weight: bold;
-}
-.card-title::after { content: "+"; }
-details[open] .card-title::after { content: "−"; }
-.card-copy { padding: 0 15px 17px; font-size: .95rem; }
-.card-copy a { display: inline-block; margin-top: 10px; font-weight: bold; }
 .showreel {
   display: block;
   width: 100%;
@@ -271,12 +199,25 @@ details[open] .card-title::after { content: "−"; }
   border-radius: 12px;
   background: var(--ink);
 }
-.screenshots {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
-  gap: 14px;
-}
-.screenshots img { display: block; width: 100%; border-radius: 10px; }
+
+.screenshots {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px;margin-top:30px}
+.shot {display:flex;flex-direction:column;background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden;padding:0;font:inherit;color:inherit;text-align:left}
+.shot img {width:100%;height:310px;object-fit:contain;background:#f3f3ed}
+.shot span {padding:16px;font-weight:bold}
+button.shot {cursor:zoom-in;transition:transform .2s}
+button.shot:hover {transform:translateY(-5px)}
+#zoom {width:fit-content;max-width:96vw;background:var(--paper);border-radius:12px;padding:10px}
+#zoom img {display:block;max-width:90vw;max-height:78dvh;object-fit:contain;margin-top:8px}
+.edit {padding:18px;background:#dfeffc;border-radius:12px;margin-top:18px}
+.edit input {width:100%;padding:9px;margin:5px 0 12px}
+.edit button {margin:5px}
+[hidden]{display:none!important}
+#film {position:relative;background:var(--ink);border-radius:12px;overflow:hidden;display:grid;place-items:center;aspect-ratio:16/9;max-width:760px;margin:auto}
+#film p {text-align:center;font:14px monospace;letter-spacing:.1em}
+#film p::before {content:"▷";display:block;font:55px Arial}
+.stats {justify-content:center}
+.stat {background:#dbeefe!important}
+@media(max-width:480px){nav div{width:100%;justify-content:space-between;gap:4px;font-size:11px}.folder-trigger b{display:none}.identity{font-size:13px}.note{padding:10px}.sheet{font-size:16px}}
 .stats { display: flex; gap: 12px; flex-wrap: wrap; }
 .stat {
   display: grid;
@@ -304,9 +245,9 @@ footer { padding-bottom: 24px; }
 
 @media (max-width: 720px) {
   .hero-stage { grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; min-height: 0; }
-  .folder-scene { grid-column: 1 / -1; grid-row: 2; margin-top: 27px; }
+  .folder-scene { grid-column: 1 / -1; grid-row: 2; margin-top: 52px; }
   .note { align-self: center; justify-self: end; margin: 0; transform: rotate(-4deg); font-size: 12px; }
-  .split, .projects { grid-template-columns: 1fr; }
+  .split { grid-template-columns: 1fr; }
   .card-art { min-height: 105px; }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -345,8 +286,9 @@ footer { padding-bottom: 24px; }
       <a href="#top">Elene Zakariadze</a>
       <div>
         <a href="#about">About</a>
-        <a href="#work">Work</a>
-        <a href="#media">Videos</a>
+
+        <a href="#work">Videos</a>
+        <a href="#results">Results</a>
         <a href="#contact">Contact</a>
       </div>
     </nav>
@@ -363,17 +305,13 @@ footer { padding-bottom: 24px; }
 
         <div class="folder-scene">
           <div class="folder-back" aria-hidden="true"></div>
-          <div class="folder-sheet" id="folder-projects" inert>
-            <small>SELECTED WORK</small>
-            <a href="#television">Television ↗</a>
-            <a href="#school">SK English Language School ↗</a>
-            <a href="#instagram">Instagram ↗</a>
-          </div>
+
+          <div class="sheet" aria-hidden="true"></div>
+          <div class="sheet" aria-hidden="true"></div>
+          <div class="sheet" aria-hidden="true"></div>
+          <div class="sheet" aria-hidden="true"><small>WORK EXPERIENCE</small>English Language School SK</div>
           <div class="folder-front" aria-hidden="true"></div>
-          <button class="folder-trigger" type="button"
-            aria-controls="folder-projects" aria-expanded="false">
-            Open projects ↗
-          </button>
+          <button class="folder-trigger" aria-haspopup="dialog" aria-controls="book"><span>Work experience ↗</span><b>10 files</b></button>
         </div>
 
         <div class="note">
@@ -393,74 +331,19 @@ footer { padding-bottom: 24px; }
       </div>
     </section>
 
-    <section id="work">
-      <div class="section-bar"><span>Selected work</span></div>
-      <div class="folder-tab" aria-hidden="true">Projects</div>
-      <div class="blue-block">
-        <h2>Selected projects</h2>
-        <div class="projects">
-          <details id="television">
-            <summary>
-              <span class="card-art">TV<br>&amp; digital</span>
-              <span class="card-title">Television</span>
-            </summary>
-            <div class="card-copy">I turn broadcast interviews and segments into short clips for social media, selecting moments that work as standalone videos.</div>
-          </details>
-          <details id="school">
-            <summary>
-              <span class="card-art">SK English<br>Language School</span>
-              <span class="card-title">Education content</span>
-            </summary>
-            <div class="card-copy">I develop teacher-led Reels, vocabulary carousels and promotional content for the school, from scripting through editing.</div>
-          </details>
-          <details id="instagram">
-            <summary>
-              <span class="card-art">Personal<br>brand</span>
-              <span class="card-title">Instagram</span>
-            </summary>
-            <div class="card-copy">
-              I create lifestyle content and short-form videos while tracking how different formats perform.<br>
-              <a href="https://www.instagram.com/elenezakk/">See my Instagram ↗</a>
-            </div>
-          </details>
-        </div>
-      </div>
-    </section>
 
-    <section id="media">
-      <div class="section-bar"><span>Video &amp; analytics</span></div>
-      <div class="folder-tab" aria-hidden="true">Media</div>
+    <section id="work">
+      <div class="section-bar" id="media">Selected videos</div>
+      <div class="folder-tab">Videos</div>
       <div class="blue-block">
         <h2>Video portfolio</h2>
-
-        <!-- Upload your MP4 as media/showreel.mp4 -->
-        <video class="showreel" controls playsinline preload="none"
-          src="media/showreel.mp4" aria-label="Portfolio showreel">
-        </video>
-
-        <h3>More videos</h3>
-        <!-- Replace VIDEO_LINK placeholders with the full URLs. -->
-        <ul>
-          <li><a href="VIDEO_LINK_1">Watch video 1 ↗</a></li>
-          <li><a href="VIDEO_LINK_2">Watch video 2 ↗</a></li>
-          <li><a href="VIDEO_LINK_3">Watch video 3 ↗</a></li>
-        </ul>
-
-        <h3>Analytics screenshots</h3>
-        <div class="screenshots">
-          <a href="media/analytics-1.jpg">
-            <img src="media/analytics-1.jpg" alt="Analytics screenshot 1" loading="lazy">
-          </a>
-          <a href="media/analytics-2.jpg">
-            <img src="media/analytics-2.jpg" alt="Analytics screenshot 2" loading="lazy">
-          </a>
-          <a href="media/analytics-3.jpg">
-            <img src="media/analytics-3.jpg" alt="Analytics screenshot 3" loading="lazy">
-          </a>
+        <div id="film">
+          <video class="showreel" controls playsinline preload="metadata" src="media/showreel.mp4" aria-label="Portfolio showreel"></video>
+          <p hidden>SHOWREEL · COMING SOON</p>
         </div>
+        <div id="links"></div>
       </div>
     </section>
-
     <section id="results">
       <div class="section-bar"><span>Results</span></div>
       <div class="split">
@@ -470,8 +353,16 @@ footer { padding-bottom: 24px; }
           <div class="stat"><strong>1M</strong><span>Views</span></div>
         </div>
       </div>
-    </section>
 
+      <div class="screenshots" id="gallery"></div>
+      <div class="edit" hidden lang="ka">
+        <strong>შედეგების დამატება</strong>
+        <p>აირჩიე სქრინები და მიუწერე თითოეულს შედეგი. ცვლილებების შესანახად ჩამოტვირთე განახლებული HTML. ეს პანელი მხოლოდ ლოკალურ ფაილში ჩანს.</p>
+        <input type="file" multiple accept="image/png,image/jpeg,image/webp" aria-label="სქრინების არჩევა">
+        <div id="captions"></div>
+        <button id="save">ჩამოტვირთე index.html</button>
+      </div>
+    </section>
     <section id="contact">
       <div class="section-bar"><span>Contact</span></div>
       <div class="split">
@@ -492,27 +383,104 @@ footer { padding-bottom: 24px; }
   </footer>
 </div>
 
+
+<dialog id="book" aria-label="Work experience">
+ <div class="page">
+  <div class="row">Work experience<button aria-label="Close" data-close>×</button></div>
+  <article id="entry" aria-live="polite"></article>
+  <div class="row"><button id="prev">← Prev</button><span id="count"></span><button id="next">Next →</button></div>
+ </div>
+</dialog>
+<dialog id="zoom" aria-label="Analytics screenshot">
+ <div class="row"><span></span><button data-close aria-label="Close">×</button></div><img alt="">
+</dialog>
+<script type="application/json" id="images">[]</script>
 <script>
-const folder = document.querySelector('.folder-scene');
-const trigger = folder.querySelector('button');
-const sheet = document.getElementById('folder-projects');
-
-trigger.addEventListener('click', () => {
-  const open = trigger.getAttribute('aria-expanded') === 'false';
-  trigger.setAttribute('aria-expanded', String(open));
-  folder.classList.toggle('is-open', open);
-  sheet.inert = !open;
-  trigger.textContent = open ? 'Close folder ×' : 'Open projects ↗';
-});
-
-for (const link of sheet.querySelectorAll('a')) {
-  link.addEventListener('click', () => {
-    const project = document.querySelector(link.hash);
-    project.open = true;
-    project.querySelector('summary').focus({ preventScroll: true });
-  });
+const $ = selector=>document.querySelector(selector);
+const original=document.documentElement.cloneNode(true);
+const jobs=[
+ ['English Language School SK','Digital Marketer','Sep 2026 – Present','I plan the school’s editorial calendar, create content for prospective students and run Facebook and Instagram campaigns.'],
+ ['TV Pirveli','Social Media Manager · Entertainment','Nov 2025 – Present','I select and edit clips from Dilis LIVE, Shuadghe LIVE and Pirveli Studio, write captions and track engagement on Facebook and Instagram.'],
+ ['TV Pirveli','Social Media & Multimedia Manager · News and Current Affairs','May 2025 – Present','I work with journalists and editors to turn live coverage and interviews into Facebook and YouTube stories. I track reach, click-through rate and watch time.'],
+ ['Skyprint','Social Media Manager','Dec 2025 – Mar 2026','I built a social strategy for an astrology app, planned daily posts, edited photos and videos and reported on engagement.'],
+ ['Webapp & Bookinghub','Social Media Manager & Content Creator','Nov 2024 – May 2025','I managed social accounts, prepared creative briefs and filmed, edited and subtitled videos of events and training sessions.'],
+ ['Dialogi','Social Media Manager & Content Creator','Nov 2024 – May 2025','I created posts, graphics and videos for Facebook, Instagram, LinkedIn and TikTok and reviewed how each format performed.'],
+ ['Mtavari Arkhi','Social Media Manager · News and Current Affairs','Feb 2022 – Nov 2024','I managed Facebook and YouTube live streams for news and talk shows and worked with editors to publish breaking news and quote cards.'],
+ ['Mtavari Arkhi','Digital Journalist','Sep 2021 – Feb 2022','I followed developing stories and adapted television reports into articles for the newsroom’s website.'],
+ ['Georgian National University SEU','Social Media Manager','Sep 2018 – Sep 2020','I managed university social channels, covered academic and cultural events and tracked emerging social media trends.'],
+ ['Rustavi 2','Digital Journalism Intern','2018','I researched news stories and adapted television coverage for the website.']
+];
+let index=0;
+function turn(step){
+ index=(index+step+jobs.length)%jobs.length;
+ const [company,role,date,copy]=jobs[index];
+ $('#entry').innerHTML='<h2>'+company+'</h2><h3>'+role+'</h3><small>'+date+'</small><p>'+copy+'</p>';
+ $('#count').textContent=String(index+1).padStart(2,'0')+' / '+jobs.length;
+ if(step && !matchMedia('(prefers-reduced-motion: reduce)').matches) $('#entry').animate([{opacity:0,transform:'translateX('+step*20+'px)'},{opacity:1,transform:'none'}],220);
 }
-
+$('.folder-trigger').onclick=()=>{turn(0);$('#book').showModal()};
+$('#next').onclick=()=>turn(1);
+$('#prev').onclick=()=>turn(-1);
+$('#book').onkeydown=e=>{if(e.key==='ArrowRight')turn(1);if(e.key==='ArrowLeft')turn(-1)};
+for(const d of document.querySelectorAll('dialog')){
+ d.querySelector('[data-close]').onclick=()=>d.close();
+ d.onclick=e=>{if(e.target===d)d.close()};
+}
+const video=$('video');
+function unavailable(){video.hidden=true;$('#film p').hidden=false}
+video.onerror=unavailable;
+if(video.error) unavailable();
+// Add external video links here as ["Title","https://..."] pairs.
+const videos=[];
+for(const [title,url] of videos){
+ const a=document.createElement('a');a.href=url;a.textContent=title+' ↗';a.className='contact-link';$('#links').append(a);
+}
+const shots=JSON.parse($('#images').textContent);
+const local=location.protocol==='file:';
+function display(src,label){
+ const img=new Image();img.alt=label;img.src=src;
+ const card=document.createElement('button'),caption=document.createElement('span');
+ card.className='shot';caption.textContent=label+' ↗';card.append(img,caption);
+ card.onclick=()=>{ $('#zoom img').src=src;$('#zoom img').alt=label;$('#zoom span').textContent=label;$('#zoom').showModal() };
+ $('#gallery').append(card);
+}
+function render(){
+ $('#gallery').replaceChildren();$('#captions').replaceChildren();
+ if(!shots.length){
+ ['Views','Reach','Engagement'].forEach((label,i)=>{
+ const img=new Image();img.onload=()=>{if(!shots.length)display(img.src,label)};img.src='media/analytics-'+(i+1)+'.jpg';
+ });
+ }
+ shots.forEach(({src,label},i)=>{
+ display(src,label);
+ if(!local)return;
+ const input=document.createElement('input'),remove=document.createElement('button');
+ input.value=label;input.setAttribute('aria-label','აღწერა '+(i+1));
+ input.oninput=()=>{shots[i].label=input.value;$('#gallery').children[i].querySelector('span').textContent=input.value+' ↗'};
+ input.onchange=()=>{const card=$('#gallery').children[i];card.querySelector('img').alt=input.value;card.onclick=()=>{$('#zoom img').src=src;$('#zoom img').alt=input.value;$('#zoom span').textContent=input.value;$('#zoom').showModal()}};
+ remove.textContent='წაშლა ×';remove.onclick=()=>{shots.splice(i,1);render()};
+ $('#captions').append(remove,input);
+ });
+}
+render();
+if(local){
+ $('.edit').hidden=false;
+ $('.edit input').onchange=async function(){
+ $('#save').disabled=true;
+ for(const file of this.files){
+ try{
+ const src=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)});
+ const img=new Image();img.src=src;await img.decode();
+ shots.push({src,label:'Result '+(shots.length+1)});
+ }catch{alert('სურათი ვერ გაიხსნა')}
+ }
+ this.value='';render();$('#save').disabled=false;
+ };
+ $('#save').onclick=()=>{
+ original.querySelector('#images').textContent=JSON.stringify(shots).replaceAll('<','\\u003c');
+ const a=document.createElement('a');a.download='index.html';a.href=URL.createObjectURL(new Blob(['<!doctype html>',original.outerHTML],{type:'text/html'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+ };
+}
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const observer = new IntersectionObserver((entries) => {
     for (const entry of entries) {
@@ -535,3 +503,5 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
 </script>
 </body>
 </html>
+
+ა
