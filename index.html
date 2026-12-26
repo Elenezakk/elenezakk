@@ -50,8 +50,8 @@ button {
 
 button:focus-visible,
 a:focus-visible {
-  outline: 3px solid var(--blue);
-  outline-offset: 5px;
+  outline: 3px solid var(--sky);
+  outline-offset: 4px;
 }
 
 h1, h2, h3, p {
@@ -321,7 +321,7 @@ h2 {
   border: none;
 }
 
-.folder-button .open-label {
+.open-label {
   position: absolute;
   left: 7%;
   bottom: 9%;
@@ -411,7 +411,7 @@ dialog[open] .experience-page {
 }
 
 #experienceDetails {
-  min-height: 285px;
+  min-height: 280px;
   padding: 30px 0;
   margin: 20px 0;
   border-top: 1px solid var(--line);
@@ -491,7 +491,7 @@ dialog[open] .experience-page {
 }
 
 .blue-block {
-  padding: clamp(22px, 5vw, 55px);
+  padding: clamp(20px, 4vw, 45px);
   background: var(--blue);
   border-radius: 0 22px 22px 22px;
   color: white;
@@ -503,7 +503,7 @@ dialog[open] .experience-page {
 }
 
 .video-description {
-  max-width: 480px;
+  max-width: 500px;
   font-size: 17px;
   color: #ffffffed;
   margin-bottom: 38px;
@@ -512,42 +512,73 @@ dialog[open] .experience-page {
 .reels-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: start;
+  align-items: stretch;
   gap: 22px;
+  max-width: 930px;
+  margin: 0 auto;
 }
 
 .reel-card {
   display: flex;
   flex-direction: column;
   position: relative;
+  min-width: 0;
   background: var(--paper);
   color: var(--ink);
-  border-radius: 19px;
+  border-radius: 18px;
   padding: 10px;
   overflow: hidden;
-  transition: .4s ease;
-  box-shadow: 0 12px 30px #00000022;
+  transition: transform .35s, box-shadow .35s;
+  box-shadow: 0 10px 24px #00000020;
 }
 
 .reel-card:hover {
-  transform: translateY(-9px) rotate(-1deg);
-  box-shadow: 0 20px 40px #00000035;
+  transform: translateY(-5px);
+  box-shadow: 0 18px 35px #00000030;
 }
 
 .reel-card.featured {
-  background: #fff5c8;
+  background: #fff5cd;
 }
 
 .reel-frame {
   position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
   aspect-ratio: 9 / 16;
-  border-radius: 13px;
+  border-radius: 12px;
   overflow: hidden;
-  background: var(--ink);
+  background: #18181a;
 }
 
 .reel-frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* HORIZONTAL VIDEO */
+
+.reel-frame.landscape {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+  background: #232326;
+}
+
+.landscape-player {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  flex-shrink: 0;
+  background: #111;
+}
+
+.landscape-player iframe {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -555,20 +586,66 @@ dialog[open] .experience-page {
   border: none;
 }
 
+.featured-heading {
+  text-align: center;
+  color: white;
+}
+
+.featured-heading small {
+  font: 11px monospace;
+  letter-spacing: 2px;
+  color: #d7d7d7;
+}
+
+.featured-heading strong {
+  display: block;
+  color: var(--yellow);
+  font-size: clamp(48px, 6vw, 82px);
+  line-height: 1;
+  letter-spacing: -.075em;
+  margin-top: 8px;
+}
+
+.featured-caption {
+  color: white;
+  font: 11px monospace;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+/* INSTAGRAM */
+
+.instagram-frame {
+  background: white;
+}
+
+.instagram-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: white;
+}
+
+/* VIDEO TEXT */
+
 .reel-info {
-  padding: 16px 8px 8px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 16px 7px 7px;
 }
 
 .reel-info small {
   display: block;
-  font: 11px monospace;
-  letter-spacing: 1px;
+  font: 10px monospace;
+  letter-spacing: .8px;
   color: var(--blue);
-  margin-bottom: 8px;
+  margin-bottom: 9px;
 }
 
 .reel-info h3 {
-  font-size: 23px;
+  font-size: clamp(19px, 2vw, 24px);
   letter-spacing: -.055em;
   line-height: 1.1;
   margin-bottom: 18px;
@@ -578,6 +655,8 @@ dialog[open] .experience-page {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 5px;
+  margin-top: auto;
   padding: 11px 15px;
   border-radius: 50px;
   background: var(--ink);
@@ -598,19 +677,6 @@ dialog[open] .experience-page {
 
 .reel-link:hover span {
   transform: translate(3px, -3px);
-}
-
-.million-badge {
-  display: inline-block;
-  background: var(--yellow);
-  color: var(--ink);
-  padding: 8px 15px;
-  border-radius: 50px;
-  font-size: 13px;
-  font-weight: bold;
-  transform: rotate(-4deg);
-  margin-bottom: 15px;
-  box-shadow: 0 4px 9px #00000010;
 }
 
 /* RESULTS */
@@ -678,7 +744,7 @@ dialog[open] .experience-page {
 }
 
 .result-card:hover {
-  transform: translateY(-8px);
+  transform: translateY(-7px);
   box-shadow: 0 18px 35px #00000015;
 }
 
@@ -755,7 +821,7 @@ dialog[open] .experience-page {
   font-weight: bold;
 }
 
-/* SCREENSHOT PREVIEW */
+/* IMAGE PREVIEW */
 
 #imageDialog {
   width: fit-content;
@@ -813,6 +879,7 @@ footer a:hover {
 /* ANIMATIONS */
 
 @keyframes arrive {
+
   from {
     opacity: 0;
     transform: translateY(30px);
@@ -822,9 +889,11 @@ footer a:hover {
     opacity: 1;
     transform: translateY(0);
   }
+
 }
 
 @keyframes pageOpen {
+
   from {
     opacity: 0;
     transform: translateY(40px) rotate(-5deg) scale(.92);
@@ -834,6 +903,7 @@ footer a:hover {
     opacity: 1;
     transform: translateY(0) rotate(0deg) scale(1);
   }
+
 }
 
 .reveal {
@@ -850,7 +920,7 @@ footer a:hover {
 
 /* TABLET */
 
-@media (max-width: 900px) {
+@media (max-width: 950px) {
 
   .reels-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -866,7 +936,7 @@ footer a:hover {
     display: none;
   }
 
-  .folder-button .open-label {
+  .open-label {
     font-size: 13px;
     padding: 12px 16px;
   }
@@ -932,7 +1002,7 @@ footer a:hover {
     padding: 18px;
   }
 
-  .folder-button .open-label {
+  .open-label {
     font-size: 15px;
     padding: 14px 19px;
   }
@@ -951,7 +1021,7 @@ footer a:hover {
 
 }
 
-@media (max-width: 550px) {
+@media (max-width: 620px) {
 
   nav div {
     width: 100%;
@@ -969,7 +1039,7 @@ footer a:hover {
   }
 
   .reel-card {
-    max-width: 360px;
+    max-width: 350px;
     width: 100%;
     margin: auto;
   }
@@ -1067,7 +1137,7 @@ footer a:hover {
 
 <main id="top">
 
-<!-- HERO SECTION -->
+<!-- HERO -->
 
 <section class="hero">
 
@@ -1086,7 +1156,7 @@ footer a:hover {
 
     </div>
 
-    <!-- WORK EXPERIENCE FOLDER -->
+    <!-- EXPERIENCE FOLDER -->
 
     <div class="folder-scene">
 
@@ -1095,9 +1165,7 @@ footer a:hover {
       <div class="paper paper-one" aria-hidden="true">
 
         <small>WORK EXPERIENCE / 05</small>
-
         <strong>Webapp &amp; Bookinghub</strong>
-
         <p>Social Media Manager</p>
 
       </div>
@@ -1105,9 +1173,7 @@ footer a:hover {
       <div class="paper paper-two" aria-hidden="true">
 
         <small>WORK EXPERIENCE / 04</small>
-
         <strong>Skyprint</strong>
-
         <p>Social Media Manager</p>
 
       </div>
@@ -1115,9 +1181,7 @@ footer a:hover {
       <div class="paper paper-three" aria-hidden="true">
 
         <small>WORK EXPERIENCE / 03</small>
-
         <strong>TV Pirveli</strong>
-
         <p>Social Media &amp; Multimedia Manager</p>
 
       </div>
@@ -1125,9 +1189,7 @@ footer a:hover {
       <div class="paper paper-four" aria-hidden="true">
 
         <small>WORK EXPERIENCE / 02</small>
-
         <strong>TV Pirveli</strong>
-
         <p>Social Media Manager</p>
 
       </div>
@@ -1135,9 +1197,7 @@ footer a:hover {
       <div class="paper paper-five" aria-hidden="true">
 
         <small>WORK EXPERIENCE / 01</small>
-
         <strong>English Language School SK</strong>
-
         <p>Digital Marketer</p>
 
       </div>
@@ -1240,41 +1300,52 @@ footer a:hover {
 
     <p class="video-description">
 
-      A selection of short-form videos I created
-      for social media, from the first idea
+      A selection of videos I created for television,
+      brands and social media, from the first idea
       to the final edit.
 
     </p>
 
     <div class="reels-grid">
 
-      <!-- VIDEO 01 — 1 MILLION VIEWS -->
+      <!-- VIDEO 01 — PIRVELI STUDIA -->
 
       <article class="reel-card featured">
 
-        <div class="reel-frame">
+        <div class="reel-frame landscape">
 
-          <iframe
-            src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1470770998087278%2F&amp;show_text=false&amp;width=320&amp;height=569"
-            title="Facebook Reel — 1 million views"
-            loading="lazy"
-            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-            allowfullscreen>
-          </iframe>
+          <div class="featured-heading">
+
+            <small>★ FEATURED VIDEO</small>
+            <strong>1M</strong>
+
+          </div>
+
+          <div class="landscape-player">
+
+            <iframe
+              src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1470770998087278%2F&amp;show_text=false&amp;width=560&amp;height=315"
+              title="Pirveli Studia — 1 million views"
+              loading="lazy"
+              allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+              allowfullscreen>
+            </iframe>
+
+          </div>
+
+          <div class="featured-caption">
+
+            1 Million Views
+
+          </div>
 
         </div>
 
         <div class="reel-info">
 
-          <div class="million-badge">
-
-            ★ 1M VIEWS
-
-          </div>
-
           <small>01 / FACEBOOK REELS</small>
 
-          <h3>1 Million Views</h3>
+          <h3>Pirveli Studia</h3>
 
           <a class="reel-link"
              href="https://www.facebook.com/reel/1470770998087278/"
@@ -1290,17 +1361,17 @@ footer a:hover {
 
       </article>
 
-      <!-- VIDEO 02 -->
+      <!-- VIDEO 02 — INSTAGRAM -->
 
       <article class="reel-card">
 
-        <div class="reel-frame">
+        <div class="reel-frame instagram-frame">
 
           <iframe
-            src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1078618751488551%2F&amp;show_text=false&amp;width=320&amp;height=569"
-            title="Facebook Reel 02"
+            src="https://www.instagram.com/reel/De6ZevPidME/embed/"
+            title="Instagram Reel"
             loading="lazy"
-            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+            allow="autoplay; encrypted-media; picture-in-picture; web-share"
             allowfullscreen>
           </iframe>
 
@@ -1308,16 +1379,16 @@ footer a:hover {
 
         <div class="reel-info">
 
-          <small>02 / FACEBOOK REELS</small>
+          <small>02 / INSTAGRAM</small>
 
-          <h3>Short-form video</h3>
+          <h3>Instagram Reel</h3>
 
           <a class="reel-link"
-             href="https://www.facebook.com/reel/1078618751488551"
+             href="https://www.instagram.com/reel/De6ZevPidME/"
              target="_blank"
              rel="noopener noreferrer">
 
-            Watch on Facebook
+            Watch on Instagram
             <span>↗</span>
 
           </a>
@@ -1326,15 +1397,15 @@ footer a:hover {
 
       </article>
 
-      <!-- VIDEO 03 -->
+      <!-- VIDEO 03 — ZMNA -->
 
       <article class="reel-card">
 
         <div class="reel-frame">
 
           <iframe
-            src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1206595611457297%2F&amp;show_text=false&amp;width=320&amp;height=569"
-            title="Facebook Reel 03"
+            src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1078618751488551%2F&amp;show_text=false&amp;width=320&amp;height=569"
+            title="Zmna"
             loading="lazy"
             allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
             allowfullscreen>
@@ -1346,10 +1417,10 @@ footer a:hover {
 
           <small>03 / FACEBOOK REELS</small>
 
-          <h3>Short-form video</h3>
+          <h3>Zmna</h3>
 
           <a class="reel-link"
-             href="https://www.facebook.com/reel/1206595611457297"
+             href="https://www.facebook.com/reel/1078618751488551/"
              target="_blank"
              rel="noopener noreferrer">
 
@@ -1362,7 +1433,7 @@ footer a:hover {
 
       </article>
 
-      <!-- VIDEO 04 -->
+      <!-- VIDEO 04 — SK -->
 
       <article class="reel-card">
 
@@ -1370,7 +1441,7 @@ footer a:hover {
 
           <iframe
             src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1719835923026273%2F&amp;show_text=false&amp;width=320&amp;height=569"
-            title="Facebook Reel 04"
+            title="English Language School SK"
             loading="lazy"
             allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
             allowfullscreen>
@@ -1382,10 +1453,10 @@ footer a:hover {
 
           <small>04 / FACEBOOK REELS</small>
 
-          <h3>Short-form video</h3>
+          <h3>English School SK</h3>
 
           <a class="reel-link"
-             href="https://www.facebook.com/reel/1719835923026273"
+             href="https://www.facebook.com/reel/1719835923026273/"
              target="_blank"
              rel="noopener noreferrer">
 
@@ -1398,15 +1469,15 @@ footer a:hover {
 
       </article>
 
-      <!-- VIDEO 05 — EARLIER WORK -->
+      <!-- VIDEO 05 — SKYPRINT -->
 
       <article class="reel-card">
 
         <div class="reel-frame">
 
           <iframe
-            src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F385155037702051%2F&amp;show_text=false&amp;width=320&amp;height=569"
-            title="Earlier Facebook Reel"
+            src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1206595611457297%2F&amp;show_text=false&amp;width=320&amp;height=569"
+            title="Skyprint App"
             loading="lazy"
             allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
             allowfullscreen>
@@ -1418,10 +1489,154 @@ footer a:hover {
 
           <small>05 / FACEBOOK REELS</small>
 
-          <h3>Earlier work</h3>
+          <h3>Skyprint App</h3>
 
           <a class="reel-link"
-             href="https://www.facebook.com/reel/385155037702051"
+             href="https://www.facebook.com/reel/1206595611457297/"
+             target="_blank"
+             rel="noopener noreferrer">
+
+            Watch on Facebook
+            <span>↗</span>
+
+          </a>
+
+        </div>
+
+      </article>
+
+      <!-- VIDEO 06 -->
+
+      <article class="reel-card">
+
+        <div class="reel-frame">
+
+          <iframe
+            src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F2407559466243516%2F&amp;show_text=false&amp;width=320&amp;height=569"
+            title="Facebook Reel 06"
+            loading="lazy"
+            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+
+        </div>
+
+        <div class="reel-info">
+
+          <small>06 / FACEBOOK REELS</small>
+
+          <h3>Short-form video</h3>
+
+          <a class="reel-link"
+             href="https://www.facebook.com/reel/2407559466243516/"
+             target="_blank"
+             rel="noopener noreferrer">
+
+            Watch on Facebook
+            <span>↗</span>
+
+          </a>
+
+        </div>
+
+      </article>
+
+      <!-- VIDEO 07 -->
+
+      <article class="reel-card">
+
+        <div class="reel-frame">
+
+          <iframe
+            src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1188411023456218%2F&amp;show_text=false&amp;width=320&amp;height=569"
+            title="Facebook Reel 07"
+            loading="lazy"
+            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+
+        </div>
+
+        <div class="reel-info">
+
+          <small>07 / FACEBOOK REELS</small>
+
+          <h3>Short-form video</h3>
+
+          <a class="reel-link"
+             href="https://www.facebook.com/reel/1188411023456218/"
+             target="_blank"
+             rel="noopener noreferrer">
+
+            Watch on Facebook
+            <span>↗</span>
+
+          </a>
+
+        </div>
+
+      </article>
+
+      <!-- VIDEO 08 -->
+
+      <article class="reel-card">
+
+        <div class="reel-frame">
+
+          <iframe
+            src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Fshare%2Fv%2F14wGgM9nHph%2F&amp;show_text=false&amp;width=320&amp;height=569"
+            title="Facebook Video 08"
+            loading="lazy"
+            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+
+        </div>
+
+        <div class="reel-info">
+
+          <small>08 / FACEBOOK VIDEO</small>
+
+          <h3>Video content</h3>
+
+          <a class="reel-link"
+             href="https://www.facebook.com/share/v/14wGgM9nHph/"
+             target="_blank"
+             rel="noopener noreferrer">
+
+            Watch on Facebook
+            <span>↗</span>
+
+          </a>
+
+        </div>
+
+      </article>
+
+      <!-- VIDEO 09 — MEAMA -->
+
+      <article class="reel-card">
+
+        <div class="reel-frame">
+
+          <iframe
+            src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F385155037702051%2F&amp;show_text=false&amp;width=320&amp;height=569"
+            title="Meama"
+            loading="lazy"
+            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+
+        </div>
+
+        <div class="reel-info">
+
+          <small>09 / EARLIER WORK</small>
+
+          <h3>Meama</h3>
+
+          <a class="reel-link"
+             href="https://www.facebook.com/reel/385155037702051/"
              target="_blank"
              rel="noopener noreferrer">
 
@@ -1551,9 +1766,7 @@ footer a:hover {
       <div class="result-info">
 
         <small>Facebook</small>
-
         <h3>Audience reach</h3>
-
         <p>Content visibility and discovery</p>
 
       </div>
@@ -1587,9 +1800,7 @@ footer a:hover {
       <div class="result-info">
 
         <small>Instagram</small>
-
         <h3>Engagement</h3>
-
         <p>Likes, comments, shares and saves</p>
 
       </div>
@@ -1623,9 +1834,7 @@ footer a:hover {
       <div class="result-info">
 
         <small>Video analytics</small>
-
         <h3>Video performance</h3>
-
         <p>Views and audience retention</p>
 
       </div>
@@ -1659,9 +1868,7 @@ footer a:hover {
       <div class="result-info">
 
         <small>Social media</small>
-
         <h3>Follower growth</h3>
-
         <p>Audience development over time</p>
 
       </div>
@@ -1695,9 +1902,7 @@ footer a:hover {
       <div class="result-info">
 
         <small>Meta Ads</small>
-
         <h3>Campaign results</h3>
-
         <p>Paid advertising performance</p>
 
       </div>
@@ -1850,7 +2055,7 @@ footer a:hover {
 
 <script>
 
-/* WORK EXPERIENCE */
+/* WORK EXPERIENCE DATA */
 
 const experiences = [
 
@@ -1980,7 +2185,7 @@ const pageNumber =
 const progressBar =
   document.getElementById("progressBar");
 
-/* OPEN FOLDER */
+/* OPEN EXPERIENCE FOLDER */
 
 function openExperience() {
 
@@ -1992,7 +2197,7 @@ function openExperience() {
 
 }
 
-/* CLOSE FOLDER */
+/* CLOSE EXPERIENCE FOLDER */
 
 function closeExperience() {
 
@@ -2053,8 +2258,8 @@ function changeExperience(direction) {
   if (
     !window.matchMedia(
       "(prefers-reduced-motion: reduce)"
-    ).matches
-    && experienceDetails.animate
+    ).matches &&
+    experienceDetails.animate
   ) {
 
     experienceDetails.animate(
@@ -2084,7 +2289,7 @@ function changeExperience(direction) {
 
 }
 
-/* KEYBOARD CONTROLS */
+/* KEYBOARD NAVIGATION */
 
 document.addEventListener("keydown", function(event) {
 
@@ -2154,7 +2359,7 @@ experienceDialog.addEventListener(
 
 );
 
-/* OPEN SCREENSHOTS */
+/* SCREENSHOT PREVIEW */
 
 function openImage(image) {
 
