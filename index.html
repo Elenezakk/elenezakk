@@ -1,8 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description"
+content="Elene Zakariadze — Social Media Manager, Digital Marketer and Content Creator.">
 
 <title>Elene Zakariadze — Portfolio</title>
 
@@ -14,6 +19,7 @@
   --blue: #1d71b9;
   --sky: #36a9e2;
   --line: #bdbeb4;
+  --yellow: #ffe578;
 }
 
 * {
@@ -28,7 +34,7 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: Arial, sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
   line-height: 1.5;
 }
 
@@ -38,27 +44,43 @@ a {
 }
 
 button {
-  cursor: pointer;
   font-family: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 5px;
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 .wrap {
   max-width: 1220px;
   margin: auto;
-  padding: 0 clamp(20px, 5vw, 72px);
+  padding-inline: clamp(20px, 5vw, 72px);
 }
+
+/* NAVIGATION */
 
 nav {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
   padding: 22px 0;
   border-bottom: 1px solid var(--line);
   font: 13px monospace;
-  letter-spacing: 1px;
   text-transform: uppercase;
-  flex-wrap: wrap;
-  gap: 15px;
+  letter-spacing: 1px;
 }
 
 nav div {
@@ -67,35 +89,51 @@ nav div {
   flex-wrap: wrap;
 }
 
+nav a {
+  transition: .3s;
+}
+
 nav a:hover {
   color: var(--blue);
 }
 
 section {
-  margin-bottom: 90px;
+  margin-bottom: 100px;
   scroll-margin-top: 25px;
 }
 
-h1, h2, h3, p {
-  margin: 0;
+.section-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 18px 0;
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--line);
+  font: 12px monospace;
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }
 
 h2 {
-  font-size: clamp(42px, 7vw, 95px);
+  font-size: clamp(42px, 7vw, 98px);
+  line-height: .93;
   letter-spacing: -.075em;
-  line-height: .95;
   color: var(--blue);
 }
 
+/* HERO */
+
 .hero {
-  padding-top: 60px;
+  padding-top: 65px;
 }
 
 .hero h1 {
   font-size: clamp(65px, 16vw, 205px);
+  font-weight: 700;
   line-height: .88;
   letter-spacing: -.085em;
-  font-weight: 700;
   animation: arrive .8s ease both;
 }
 
@@ -104,16 +142,20 @@ h2 {
   grid-template-columns: 1fr minmax(0, 2.1fr) 1fr;
   align-items: center;
   gap: 16px;
-  min-height: 420px;
-  margin-top: 30px;
+  margin-top: 35px;
+  min-height: 410px;
+}
+
+.identity {
+  animation: arrive .8s .2s ease both;
 }
 
 .identity strong {
   display: block;
-  font-size: clamp(24px, 3vw, 40px);
+  font-size: clamp(23px, 3vw, 40px);
   line-height: .96;
   letter-spacing: -.055em;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .identity p {
@@ -123,21 +165,20 @@ h2 {
 .note {
   position: relative;
   z-index: 8;
+  align-self: end;
+  margin: 0 0 35px -38px;
+  padding: 18px;
+  border-radius: 13px;
   background: var(--ink);
   color: var(--paper);
-  padding: 18px;
-  border-radius: 12px;
-  transform: rotate(-8deg);
   font-size: 14px;
-  margin-left: -38px;
-  align-self: end;
-  margin-bottom: 35px;
-  box-shadow: 0 15px 30px #00000020;
+  transform: rotate(-8deg);
+  box-shadow: 0 14px 30px #00000025;
   transition: .4s;
 }
 
 .note:hover {
-  transform: rotate(0deg) translateY(-8px);
+  transform: rotate(0deg) translateY(-7px);
 }
 
 /* WORK EXPERIENCE FOLDER */
@@ -145,27 +186,27 @@ h2 {
 .folder-scene {
   position: relative;
   height: clamp(280px, 33vw, 390px);
-  margin-top: 50px;
+  margin-top: 55px;
   perspective: 1000px;
-  animation: arrive 1s ease both;
+  animation: arrive 1s .15s ease both;
 }
 
 .folder-back {
   position: absolute;
   inset: 0 5% 4%;
-  background: var(--blue);
   border-radius: 22px;
+  background: var(--blue);
 }
 
 .folder-back::before {
   content: "";
   position: absolute;
-  top: -22px;
+  top: -23px;
   left: 0;
   width: 42%;
-  height: 48px;
-  background: var(--blue);
+  height: 50px;
   border-radius: 17px 25px 0 0;
+  background: var(--blue);
 }
 
 .paper {
@@ -174,11 +215,11 @@ h2 {
   height: 79%;
   left: 10%;
   top: 10%;
-  padding: 22px;
+  padding: 23px;
   background: var(--paper);
   border: 1px solid #00000020;
   border-radius: 10px;
-  box-shadow: 0 5px 15px #00000015;
+  box-shadow: 0 5px 16px #00000019;
   transition: transform .6s cubic-bezier(.2,.8,.25,1);
   overflow: hidden;
 }
@@ -186,65 +227,66 @@ h2 {
 .paper small {
   display: block;
   font: 11px monospace;
-  margin-bottom: 12px;
-  color: var(--blue);
   letter-spacing: 1px;
+  margin-bottom: 10px;
+  color: var(--blue);
 }
 
 .paper strong {
   display: block;
   font-size: clamp(17px, 2vw, 25px);
-  letter-spacing: -.05em;
   line-height: 1.1;
+  letter-spacing: -.05em;
 }
 
 .paper p {
-  margin-top: 8px;
   font-size: 13px;
+  margin-top: 8px;
 }
 
 .paper-one {
-  transform: rotate(-13deg) translate(-5%, -5%);
-  background: #f5ead9;
+  background: #f8eacc;
+  transform: rotate(-14deg) translate(-5%, -6%);
 }
 
 .paper-two {
-  transform: rotate(12deg) translate(5%, -8%);
   background: #dceeff;
+  transform: rotate(13deg) translate(5%, -8%);
 }
 
 .paper-three {
-  transform: rotate(-7deg) translate(-3%, -8%);
   background: #ffffff;
+  transform: rotate(-8deg) translate(-3%, -8%);
 }
 
 .paper-four {
-  transform: rotate(6deg) translate(4%, -3%);
   background: #f2f1e7;
+  transform: rotate(7deg) translate(4%, -3%);
 }
 
 .paper-five {
-  transform: rotate(-4deg);
+  background: var(--paper);
+  transform: rotate(-5deg);
 }
 
 .folder-scene:hover .paper-one {
-  transform: rotate(-18deg) translate(-8%, -12%);
+  transform: rotate(-19deg) translate(-8%, -13%);
 }
 
 .folder-scene:hover .paper-two {
-  transform: rotate(17deg) translate(8%, -15%);
+  transform: rotate(18deg) translate(8%, -16%);
 }
 
 .folder-scene:hover .paper-three {
-  transform: rotate(-10deg) translate(-4%, -16%);
+  transform: rotate(-12deg) translate(-4%, -17%);
 }
 
 .folder-scene:hover .paper-four {
-  transform: rotate(9deg) translate(6%, -10%);
+  transform: rotate(10deg) translate(6%, -12%);
 }
 
 .folder-scene:hover .paper-five {
-  transform: rotate(-5deg) translateY(-10%);
+  transform: rotate(-6deg) translateY(-12%);
 }
 
 .folder-front {
@@ -253,7 +295,7 @@ h2 {
   background: var(--sky);
   border-radius: 22px;
   box-shadow: 0 18px 35px #174c7540;
-  transition: .5s;
+  transition: transform .5s;
   pointer-events: none;
 }
 
@@ -266,74 +308,81 @@ h2 {
 }
 
 .folder-scene:hover .folder-front {
-  transform: translateY(7px);
+  transform: translateY(8px);
 }
 
 .folder-button {
   position: absolute;
   inset: 0;
+  z-index: 6;
   width: 100%;
   height: 100%;
-  border: 0;
   background: transparent;
-  z-index: 6;
+  border: none;
 }
 
-.folder-button span {
+.folder-button .open-label {
   position: absolute;
-  bottom: 9%;
   left: 7%;
+  bottom: 9%;
+  padding: 14px 20px;
   background: var(--ink);
   color: white;
-  padding: 14px 20px;
   border-radius: 50px;
   font-size: 15px;
   font-weight: bold;
   transition: .3s;
 }
 
-.folder-button:hover span {
-  transform: translateY(-4px);
+.folder-button:hover .open-label {
   background: var(--blue);
+  transform: translateY(-4px);
 }
 
 .file-count {
   position: absolute;
-  bottom: 12%;
   right: 8%;
-  font: 12px monospace;
+  bottom: 12%;
   color: #123c58;
+  font: 12px monospace;
   text-transform: uppercase;
+  letter-spacing: 1px;
 }
 
-/* EXPERIENCE WINDOW */
+/* EXPERIENCE POPUP */
 
 dialog {
   border: none;
   padding: 0;
   background: transparent;
-  width: min(570px, 92vw);
-  max-height: 92vh;
+  width: min(590px, 94vw);
+  max-height: 94vh;
+  max-height: 94dvh;
   color: var(--ink);
 }
 
 dialog::backdrop {
   background: #172333a8;
-  backdrop-filter: blur(6px);
+  backdrop-filter: blur(7px);
 }
 
 .experience-content {
-  padding: 25px 15px 20px;
+  padding: 30px 18px 24px;
 }
 
 .experience-page {
+  position: relative;
   background: var(--paper);
-  border-radius: 15px;
   padding: clamp(22px, 5vw, 40px);
+  border-radius: 15px;
   box-shadow:
     5px -7px #dceeff,
     10px -14px #f5ead9,
     0 12px var(--sky);
+}
+
+dialog[open] .experience-page {
+  animation: pageOpen .45s ease;
 }
 
 .experience-top,
@@ -341,17 +390,19 @@ dialog::backdrop {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 10px;
   font: 12px monospace;
   text-transform: uppercase;
-  gap: 10px;
+  letter-spacing: .6px;
 }
 
 .experience-page button {
-  background: var(--ink);
-  color: white;
   border: none;
   padding: 11px 17px;
+  background: var(--ink);
+  color: white;
   border-radius: 50px;
+  font-size: 14px;
   transition: .3s;
 }
 
@@ -360,7 +411,7 @@ dialog::backdrop {
 }
 
 #experienceDetails {
-  min-height: 260px;
+  min-height: 285px;
   padding: 30px 0;
   margin: 20px 0;
   border-top: 1px solid var(--line);
@@ -369,41 +420,46 @@ dialog::backdrop {
 
 #experienceDetails h2 {
   font-size: clamp(32px, 5vw, 52px);
-  margin-bottom: 18px;
+  line-height: 1;
   letter-spacing: -.055em;
+  margin-bottom: 18px;
 }
 
 #experienceDetails h3 {
-  font-size: 19px;
+  font-size: 20px;
   line-height: 1.2;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 #experienceDetails small {
+  display: block;
   font: 13px monospace;
-  color: #777;
+  color: #626262;
 }
 
 #experienceDetails p {
-  margin-top: 18px;
+  margin-top: 20px;
   font-size: 16px;
+  line-height: 1.6;
+}
+
+.experience-progress {
+  width: 100%;
+  height: 4px;
+  background: #e6e6dc;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 22px;
+}
+
+#progressBar {
+  height: 100%;
+  width: 10%;
+  background: var(--sky);
+  transition: width .4s ease;
 }
 
 /* ABOUT */
-
-.section-bar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  border-bottom: 1px solid var(--line);
-  padding: 18px 0;
-  margin-bottom: 30px;
-  font: 12px monospace;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
 
 .split {
   display: grid;
@@ -435,7 +491,7 @@ dialog::backdrop {
 }
 
 .blue-block {
-  padding: clamp(22px, 5vw, 60px);
+  padding: clamp(22px, 5vw, 55px);
   background: var(--blue);
   border-radius: 0 22px 22px 22px;
   color: white;
@@ -443,64 +499,124 @@ dialog::backdrop {
 
 .blue-block h2 {
   color: white;
-  margin-bottom: 40px;
+  margin-bottom: 22px;
 }
 
-.video-grid {
+.video-description {
+  max-width: 480px;
+  font-size: 17px;
+  color: #ffffffed;
+  margin-bottom: 38px;
+}
+
+.reels-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
+  align-items: start;
+  gap: 22px;
 }
 
-.video-card {
+.reel-card {
+  display: flex;
+  flex-direction: column;
   position: relative;
-  background: var(--ink);
-  border-radius: 16px;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 19px;
+  padding: 10px;
   overflow: hidden;
-  aspect-ratio: 9 / 16;
-  transition: .4s;
-  box-shadow: 0 12px 25px #00000020;
+  transition: .4s ease;
+  box-shadow: 0 12px 30px #00000022;
 }
 
-.video-card:hover {
-  transform: translateY(-8px);
+.reel-card:hover {
+  transform: translateY(-9px) rotate(-1deg);
+  box-shadow: 0 20px 40px #00000035;
 }
 
-.video-card video {
-  display: block;
+.reel-card.featured {
+  background: #fff5c8;
+}
+
+.reel-frame {
+  position: relative;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  aspect-ratio: 9 / 16;
+  border-radius: 13px;
+  overflow: hidden;
+  background: var(--ink);
 }
 
-.video-placeholder {
+.reel-frame iframe {
   position: absolute;
   inset: 0;
-  display: grid;
-  place-content: center;
-  text-align: center;
-  background: #323234;
-  color: white;
+  width: 100%;
+  height: 100%;
+  border: none;
 }
 
-.video-placeholder span {
-  font-size: 55px;
+.reel-info {
+  padding: 16px 8px 8px;
 }
 
-.video-placeholder p {
-  font: 12px monospace;
+.reel-info small {
+  display: block;
+  font: 11px monospace;
   letter-spacing: 1px;
-  margin-top: 12px;
+  color: var(--blue);
+  margin-bottom: 8px;
 }
 
-[hidden] {
-  display: none !important;
+.reel-info h3 {
+  font-size: 23px;
+  letter-spacing: -.055em;
+  line-height: 1.1;
+  margin-bottom: 18px;
+}
+
+.reel-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 15px;
+  border-radius: 50px;
+  background: var(--ink);
+  color: white;
+  font-size: 13px;
+  font-weight: bold;
+  transition: .3s;
+}
+
+.reel-link:hover {
+  background: var(--blue);
+}
+
+.reel-link span {
+  font-size: 19px;
+  transition: .3s;
+}
+
+.reel-link:hover span {
+  transform: translate(3px, -3px);
+}
+
+.million-badge {
+  display: inline-block;
+  background: var(--yellow);
+  color: var(--ink);
+  padding: 8px 15px;
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: bold;
+  transform: rotate(-4deg);
+  margin-bottom: 15px;
+  box-shadow: 0 4px 9px #00000010;
 }
 
 /* RESULTS */
 
 .results-heading {
-  margin-bottom: 40px;
+  margin-bottom: 45px;
 }
 
 .stats {
@@ -518,25 +634,26 @@ dialog::backdrop {
   width: clamp(130px, 17vw, 185px);
   aspect-ratio: 1;
   border-radius: 50%;
-  text-align: center;
-  padding: 15px;
   background: #dceeff;
+  color: var(--ink);
+  padding: 15px;
+  text-align: center;
   transition: .4s;
 }
 
 .stat:nth-child(2) {
-  background: var(--sky);
-  color: var(--ink);
+  background: var(--yellow);
+  transform: rotate(-7deg);
 }
 
 .stat:hover {
-  transform: rotate(-6deg) scale(1.05);
+  transform: rotate(5deg) scale(1.08);
 }
 
 .stat strong {
   font-size: clamp(34px, 5vw, 58px);
-  letter-spacing: -.07em;
   line-height: 1;
+  letter-spacing: -.075em;
 }
 
 .stat span {
@@ -566,6 +683,7 @@ dialog::backdrop {
 }
 
 .result-image {
+  position: relative;
   width: 100%;
   aspect-ratio: 4 / 5;
   background: #e8f3fb;
@@ -575,23 +693,35 @@ dialog::backdrop {
   overflow: hidden;
 }
 
+.result-image button {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: zoom-in;
+}
+
 .result-image img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
-  cursor: zoom-in;
 }
 
 .result-placeholder {
   text-align: center;
   color: var(--blue);
-  font: 13px monospace;
+  font: 12px monospace;
+  letter-spacing: 1px;
 }
 
 .result-placeholder span {
   display: block;
-  font-size: 45px;
-  margin-bottom: 10px;
+  font-family: Arial, sans-serif;
+  font-size: 52px;
+  margin-bottom: 12px;
 }
 
 .result-info {
@@ -606,15 +736,23 @@ dialog::backdrop {
 }
 
 .result-info h3 {
-  font-size: 28px;
+  font-size: 27px;
   line-height: 1.1;
-  letter-spacing: -.05em;
+  letter-spacing: -.055em;
   margin: 10px 0;
 }
 
 .result-info p {
   font-size: 14px;
   color: #656565;
+}
+
+.result-info a {
+  display: inline-block;
+  margin-top: 13px;
+  color: var(--blue);
+  font-size: 14px;
+  font-weight: bold;
 }
 
 /* SCREENSHOT PREVIEW */
@@ -637,7 +775,7 @@ dialog::backdrop {
 .image-close {
   display: block;
   margin: 0 0 12px auto;
-  border: 0;
+  border: none;
   border-radius: 50%;
   background: var(--ink);
   color: white;
@@ -668,6 +806,10 @@ footer {
   padding-bottom: 25px;
 }
 
+footer a:hover {
+  color: var(--blue);
+}
+
 /* ANIMATIONS */
 
 @keyframes arrive {
@@ -675,21 +817,60 @@ footer {
     opacity: 0;
     transform: translateY(30px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
+@keyframes pageOpen {
+  from {
+    opacity: 0;
+    transform: translateY(40px) rotate(-5deg) scale(.92);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+}
+
 .reveal {
   opacity: 0;
   transform: translateY(35px);
-  transition: opacity .8s, transform .8s;
+  transition: opacity .8s ease, transform .8s ease;
 }
 
-.reveal.visible {
+.reveal.visible,
+.reveal:focus-within {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+
+  .reels-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .results-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .file-count {
+    display: none;
+  }
+
+  .folder-button .open-label {
+    font-size: 13px;
+    padding: 12px 16px;
+  }
+
 }
 
 /* MOBILE */
@@ -723,7 +904,7 @@ footer {
   }
 
   .identity strong {
-    font-size: 27px;
+    font-size: 28px;
   }
 
   .identity p {
@@ -740,24 +921,7 @@ footer {
 
   .split {
     grid-template-columns: 1fr;
-  }
-
-  .video-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-  }
-
-  .results-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-  }
-
-  .result-info {
-    padding: 15px;
-  }
-
-  .result-info h3 {
-    font-size: 23px;
+    gap: 28px;
   }
 
   .copy {
@@ -768,49 +932,99 @@ footer {
     padding: 18px;
   }
 
+  .folder-button .open-label {
+    font-size: 15px;
+    padding: 14px 19px;
+  }
+
   section {
-    margin-bottom: 65px;
+    margin-bottom: 70px;
+  }
+
+  .result-info {
+    padding: 16px;
+  }
+
+  .result-info h3 {
+    font-size: 23px;
   }
 
 }
 
-@media (max-width: 480px) {
+@media (max-width: 550px) {
 
   nav div {
     width: 100%;
     justify-content: space-between;
-    gap: 5px;
+    gap: 6px;
   }
 
   .folder-scene {
-    height: 260px;
+    height: 265px;
   }
 
-  .file-count {
-    display: none;
-  }
-
-  .folder-button span {
-    font-size: 14px;
-    padding: 13px 17px;
-  }
-
-  .video-grid {
+  .reels-grid {
     grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  .reel-card {
+    max-width: 360px;
+    width: 100%;
+    margin: auto;
   }
 
   .results-grid {
     grid-template-columns: 1fr;
+    gap: 22px;
   }
 
   .paper small {
-    margin-bottom: 8px;
     font-size: 10px;
+    margin-bottom: 7px;
+  }
+
+  .paper strong {
+    font-size: 18px;
+  }
+
+  .paper p {
+    font-size: 12px;
+  }
+
+  .video-description {
+    font-size: 15px;
+  }
+
+  .stat {
+    width: 130px;
+  }
+
+  .stat strong {
+    font-size: 38px;
+  }
+
+  .stat span {
+    font-size: 12px;
+  }
+
+  .experience-page button {
+    font-size: 13px;
+    padding: 10px 14px;
+  }
+
+  #experienceDetails {
+    min-height: 270px;
+  }
+
+  #experienceDetails p {
+    font-size: 15px;
   }
 
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   * {
     animation: none !important;
     transition: none !important;
@@ -821,17 +1035,23 @@ footer {
     opacity: 1;
     transform: none;
   }
+
 }
 
 </style>
+
 </head>
 
 <body>
 
 <div class="wrap">
 
+<!-- NAVIGATION -->
+
 <header>
-  <nav>
+
+  <nav aria-label="Main navigation">
+
     <a href="#top">Elene Zakariadze</a>
 
     <div>
@@ -840,12 +1060,14 @@ footer {
       <a href="#results">Results</a>
       <a href="#contact">Contact</a>
     </div>
+
   </nav>
+
 </header>
 
 <main id="top">
 
-<!-- HERO -->
+<!-- HERO SECTION -->
 
 <section class="hero">
 
@@ -854,8 +1076,14 @@ footer {
   <div class="hero-stage">
 
     <div class="identity">
+
       <strong>Elene<br>Zakariadze</strong>
-      <p>Social Media Manager<br>& Content Creator</p>
+
+      <p>
+        Social Media Manager<br>
+        &amp; Content Creator
+      </p>
+
     </div>
 
     <!-- WORK EXPERIENCE FOLDER -->
@@ -865,51 +1093,82 @@ footer {
       <div class="folder-back"></div>
 
       <div class="paper paper-one" aria-hidden="true">
+
         <small>WORK EXPERIENCE / 05</small>
-        <strong>Webapp & Bookinghub</strong>
+
+        <strong>Webapp &amp; Bookinghub</strong>
+
+        <p>Social Media Manager</p>
+
       </div>
 
       <div class="paper paper-two" aria-hidden="true">
+
         <small>WORK EXPERIENCE / 04</small>
+
         <strong>Skyprint</strong>
+
+        <p>Social Media Manager</p>
+
       </div>
 
       <div class="paper paper-three" aria-hidden="true">
+
         <small>WORK EXPERIENCE / 03</small>
+
         <strong>TV Pirveli</strong>
+
+        <p>Social Media &amp; Multimedia Manager</p>
+
       </div>
 
       <div class="paper paper-four" aria-hidden="true">
+
         <small>WORK EXPERIENCE / 02</small>
+
         <strong>TV Pirveli</strong>
+
+        <p>Social Media Manager</p>
+
       </div>
 
       <div class="paper paper-five" aria-hidden="true">
+
         <small>WORK EXPERIENCE / 01</small>
+
         <strong>English Language School SK</strong>
+
         <p>Digital Marketer</p>
+
       </div>
 
       <div class="folder-front"></div>
 
-      <button class="folder-button"
-              onclick="openExperience()"
-              aria-haspopup="dialog">
+      <button
+        type="button"
+        class="folder-button"
+        onclick="openExperience()"
+        aria-haspopup="dialog"
+        aria-controls="experienceDialog">
 
-        <span>Work experience ↗</span>
+        <span class="open-label">
+          Work experience ↗
+        </span>
 
-        <div class="file-count">
+        <span class="file-count">
           10 files
-        </div>
+        </span>
 
       </button>
 
     </div>
 
     <div class="note">
+
       Content strategy<br>
       Video production<br>
       Social media analytics
+
     </div>
 
   </div>
@@ -921,8 +1180,10 @@ footer {
 <section id="about">
 
   <div class="section-bar">
+
     <span>About</span>
     <span>Based in Tbilisi, Georgia</span>
+
   </div>
 
   <div class="split">
@@ -938,14 +1199,15 @@ footer {
       </p>
 
       <p>
-        I develop content strategies, write copy, shoot
-        and edit videos, and turn ideas into content
+        My background in journalism shapes the way I tell
+        stories. I develop content strategies, write copy,
+        shoot and edit videos, and turn ideas into content
         that connects with people.
       </p>
 
       <p>
-        I use reach, engagement and watch time to
-        understand what audiences love and what to
+        I track reach, engagement and watch time to
+        understand what audiences enjoy and what to
         create next.
       </p>
 
@@ -960,97 +1222,217 @@ footer {
 <section id="videos">
 
   <div class="section-bar">
+
     <span>Selected videos</span>
     <span>01 / Creative work</span>
+
   </div>
 
   <div class="folder-tab">
-    Videos
+
+    Video portfolio
+
   </div>
 
   <div class="blue-block">
 
     <h2>Video portfolio</h2>
 
-    <div class="video-grid">
+    <p class="video-description">
 
-      <!-- VIDEO 1 -->
+      A selection of short-form videos I created
+      for social media, from the first idea
+      to the final edit.
 
-      <div class="video-card">
-        <video controls playsinline preload="metadata"
-               src="media/showreel.mp4">
-        </video>
+    </p>
 
-        <div class="video-placeholder" hidden>
-          <span>▷</span>
-          <p>VIDEO 01</p>
+    <div class="reels-grid">
+
+      <!-- VIDEO 01 — 1 MILLION VIEWS -->
+
+      <article class="reel-card featured">
+
+        <div class="reel-frame">
+
+          <iframe
+            src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1470770998087278%2F&amp;show_text=false&amp;width=320&amp;height=569"
+            title="Facebook Reel — 1 million views"
+            loading="lazy"
+            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+
         </div>
-      </div>
 
-      <!-- VIDEO 2 -->
+        <div class="reel-info">
 
-      <div class="video-card">
-        <video controls playsinline preload="metadata"
-               src="media/video2.mp4">
-        </video>
+          <div class="million-badge">
 
-        <div class="video-placeholder" hidden>
-          <span>▷</span>
-          <p>VIDEO 02</p>
+            ★ 1M VIEWS
+
+          </div>
+
+          <small>01 / FACEBOOK REELS</small>
+
+          <h3>1 Million Views</h3>
+
+          <a class="reel-link"
+             href="https://www.facebook.com/reel/1470770998087278/"
+             target="_blank"
+             rel="noopener noreferrer">
+
+            Watch on Facebook
+            <span>↗</span>
+
+          </a>
+
         </div>
-      </div>
 
-      <!-- VIDEO 3 -->
+      </article>
 
-      <div class="video-card">
-        <video controls playsinline preload="metadata"
-               src="media/video3.mp4">
-        </video>
+      <!-- VIDEO 02 -->
 
-        <div class="video-placeholder" hidden>
-          <span>▷</span>
-          <p>VIDEO 03</p>
+      <article class="reel-card">
+
+        <div class="reel-frame">
+
+          <iframe
+            src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1078618751488551%2F&amp;show_text=false&amp;width=320&amp;height=569"
+            title="Facebook Reel 02"
+            loading="lazy"
+            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+
         </div>
-      </div>
 
-      <!-- VIDEO 4 -->
+        <div class="reel-info">
 
-      <div class="video-card">
-        <video controls playsinline preload="metadata"
-               src="media/video4.mp4">
-        </video>
+          <small>02 / FACEBOOK REELS</small>
 
-        <div class="video-placeholder" hidden>
-          <span>▷</span>
-          <p>VIDEO 04</p>
+          <h3>Short-form video</h3>
+
+          <a class="reel-link"
+             href="https://www.facebook.com/reel/1078618751488551"
+             target="_blank"
+             rel="noopener noreferrer">
+
+            Watch on Facebook
+            <span>↗</span>
+
+          </a>
+
         </div>
-      </div>
 
-      <!-- VIDEO 5 -->
+      </article>
 
-      <div class="video-card">
-        <video controls playsinline preload="metadata"
-               src="media/video5.mp4">
-        </video>
+      <!-- VIDEO 03 -->
 
-        <div class="video-placeholder" hidden>
-          <span>▷</span>
-          <p>VIDEO 05</p>
+      <article class="reel-card">
+
+        <div class="reel-frame">
+
+          <iframe
+            src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1206595611457297%2F&amp;show_text=false&amp;width=320&amp;height=569"
+            title="Facebook Reel 03"
+            loading="lazy"
+            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+
         </div>
-      </div>
 
-      <!-- VIDEO 6 -->
+        <div class="reel-info">
 
-      <div class="video-card">
-        <video controls playsinline preload="metadata"
-               src="media/video6.mp4">
-        </video>
+          <small>03 / FACEBOOK REELS</small>
 
-        <div class="video-placeholder" hidden>
-          <span>▷</span>
-          <p>VIDEO 06</p>
+          <h3>Short-form video</h3>
+
+          <a class="reel-link"
+             href="https://www.facebook.com/reel/1206595611457297"
+             target="_blank"
+             rel="noopener noreferrer">
+
+            Watch on Facebook
+            <span>↗</span>
+
+          </a>
+
         </div>
-      </div>
+
+      </article>
+
+      <!-- VIDEO 04 -->
+
+      <article class="reel-card">
+
+        <div class="reel-frame">
+
+          <iframe
+            src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1719835923026273%2F&amp;show_text=false&amp;width=320&amp;height=569"
+            title="Facebook Reel 04"
+            loading="lazy"
+            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+
+        </div>
+
+        <div class="reel-info">
+
+          <small>04 / FACEBOOK REELS</small>
+
+          <h3>Short-form video</h3>
+
+          <a class="reel-link"
+             href="https://www.facebook.com/reel/1719835923026273"
+             target="_blank"
+             rel="noopener noreferrer">
+
+            Watch on Facebook
+            <span>↗</span>
+
+          </a>
+
+        </div>
+
+      </article>
+
+      <!-- VIDEO 05 — EARLIER WORK -->
+
+      <article class="reel-card">
+
+        <div class="reel-frame">
+
+          <iframe
+            src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F385155037702051%2F&amp;show_text=false&amp;width=320&amp;height=569"
+            title="Earlier Facebook Reel"
+            loading="lazy"
+            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+
+        </div>
+
+        <div class="reel-info">
+
+          <small>05 / FACEBOOK REELS</small>
+
+          <h3>Earlier work</h3>
+
+          <a class="reel-link"
+             href="https://www.facebook.com/reel/385155037702051"
+             target="_blank"
+             rel="noopener noreferrer">
+
+            Watch on Facebook
+            <span>↗</span>
+
+          </a>
+
+        </div>
+
+      </article>
 
     </div>
 
@@ -1058,30 +1440,39 @@ footer {
 
 </section>
 
-<!-- RESULTS & ANALYTICS -->
+<!-- RESULTS AND ANALYTICS -->
 
 <section id="results">
 
   <div class="section-bar">
-    <span>Results & Analytics</span>
+
+    <span>Results &amp; Analytics</span>
     <span>02 / Performance</span>
+
   </div>
 
   <div class="split results-heading">
 
-    <h2>Reach &<br>growth.</h2>
+    <h2>Reach &amp;<br>growth.</h2>
 
     <div class="stats">
 
       <div class="stat">
+
         <strong>+300%</strong>
         <span>Increase in views</span>
+
       </div>
 
-      <div class="stat">
+      <a class="stat"
+         href="https://www.facebook.com/reel/1470770998087278/"
+         target="_blank"
+         rel="noopener noreferrer">
+
         <strong>1M</strong>
-        <span>Views</span>
-      </div>
+        <span>Video views ↗</span>
+
+      </a>
 
     </div>
 
@@ -1089,155 +1480,229 @@ footer {
 
   <div class="results-grid">
 
-    <!-- SCREENSHOT 1 -->
+    <!-- SCREENSHOT 01 -->
 
-    <div class="result-card">
+    <article class="result-card">
 
       <div class="result-image">
 
-        <img src="media/analytics-1.jpg"
-             alt="Instagram video views"
-             onclick="openImage(this.src)">
+        <button type="button"
+                onclick="openImage(this.querySelector('img'))">
+
+          <img src="media/analytics-1.jpg"
+               alt="Facebook Reel with one million views"
+               loading="lazy">
+
+        </button>
 
         <div class="result-placeholder" hidden>
-          <span>↗</span>
+
+          <span>1M</span>
           VIDEO VIEWS
+
         </div>
 
       </div>
 
       <div class="result-info">
-        <small>Instagram</small>
-        <h3>Video views</h3>
-        <p>Organic video performance</p>
+
+        <small>Facebook Reels</small>
+
+        <h3>1 Million Views</h3>
+
+        <p>Short-form video performance</p>
+
+        <a href="https://www.facebook.com/reel/1470770998087278/"
+           target="_blank"
+           rel="noopener noreferrer">
+
+          Watch the video ↗
+
+        </a>
+
       </div>
 
-    </div>
+    </article>
 
-    <!-- SCREENSHOT 2 -->
+    <!-- SCREENSHOT 02 -->
 
-    <div class="result-card">
+    <article class="result-card">
 
       <div class="result-image">
 
-        <img src="media/analytics-2.jpg"
-             alt="Facebook audience reach"
-             onclick="openImage(this.src)">
+        <button type="button"
+                onclick="openImage(this.querySelector('img'))">
+
+          <img src="media/analytics-2.jpg"
+               alt="Facebook audience reach"
+               loading="lazy">
+
+        </button>
 
         <div class="result-placeholder" hidden>
+
           <span>↗</span>
           AUDIENCE REACH
+
         </div>
 
       </div>
 
       <div class="result-info">
+
         <small>Facebook</small>
+
         <h3>Audience reach</h3>
+
         <p>Content visibility and discovery</p>
+
       </div>
 
-    </div>
+    </article>
 
-    <!-- SCREENSHOT 3 -->
+    <!-- SCREENSHOT 03 -->
 
-    <div class="result-card">
+    <article class="result-card">
 
       <div class="result-image">
 
-        <img src="media/analytics-3.jpg"
-             alt="Instagram engagement"
-             onclick="openImage(this.src)">
+        <button type="button"
+                onclick="openImage(this.querySelector('img'))">
+
+          <img src="media/analytics-3.jpg"
+               alt="Instagram engagement"
+               loading="lazy">
+
+        </button>
 
         <div class="result-placeholder" hidden>
+
           <span>↗</span>
           ENGAGEMENT
+
         </div>
 
       </div>
 
       <div class="result-info">
+
         <small>Instagram</small>
+
         <h3>Engagement</h3>
+
         <p>Likes, comments, shares and saves</p>
+
       </div>
 
-    </div>
+    </article>
 
-    <!-- SCREENSHOT 4 -->
+    <!-- SCREENSHOT 04 -->
 
-    <div class="result-card">
+    <article class="result-card">
 
       <div class="result-image">
 
-        <img src="media/analytics-4.jpg"
-             alt="TikTok performance"
-             onclick="openImage(this.src)">
+        <button type="button"
+                onclick="openImage(this.querySelector('img'))">
+
+          <img src="media/analytics-4.jpg"
+               alt="Video performance analytics"
+               loading="lazy">
+
+        </button>
 
         <div class="result-placeholder" hidden>
-          <span>↗</span>
+
+          <span>▷</span>
           VIDEO PERFORMANCE
+
         </div>
 
       </div>
 
       <div class="result-info">
-        <small>TikTok</small>
+
+        <small>Video analytics</small>
+
         <h3>Video performance</h3>
+
         <p>Views and audience retention</p>
+
       </div>
 
-    </div>
+    </article>
 
-    <!-- SCREENSHOT 5 -->
+    <!-- SCREENSHOT 05 -->
 
-    <div class="result-card">
+    <article class="result-card">
 
       <div class="result-image">
 
-        <img src="media/analytics-5.jpg"
-             alt="Instagram follower growth"
-             onclick="openImage(this.src)">
+        <button type="button"
+                onclick="openImage(this.querySelector('img'))">
+
+          <img src="media/analytics-5.jpg"
+               alt="Follower growth analytics"
+               loading="lazy">
+
+        </button>
 
         <div class="result-placeholder" hidden>
+
           <span>↗</span>
           FOLLOWER GROWTH
+
         </div>
 
       </div>
 
       <div class="result-info">
-        <small>Instagram</small>
+
+        <small>Social media</small>
+
         <h3>Follower growth</h3>
+
         <p>Audience development over time</p>
+
       </div>
 
-    </div>
+    </article>
 
-    <!-- SCREENSHOT 6 -->
+    <!-- SCREENSHOT 06 -->
 
-    <div class="result-card">
+    <article class="result-card">
 
       <div class="result-image">
 
-        <img src="media/analytics-6.jpg"
-             alt="Meta campaign results"
-             onclick="openImage(this.src)">
+        <button type="button"
+                onclick="openImage(this.querySelector('img'))">
+
+          <img src="media/analytics-6.jpg"
+               alt="Advertising campaign results"
+               loading="lazy">
+
+        </button>
 
         <div class="result-placeholder" hidden>
+
           <span>↗</span>
           CAMPAIGN RESULTS
+
         </div>
 
       </div>
 
       <div class="result-info">
+
         <small>Meta Ads</small>
+
         <h3>Campaign results</h3>
+
         <p>Paid advertising performance</p>
+
       </div>
 
-    </div>
+    </article>
 
   </div>
 
@@ -1248,7 +1713,10 @@ footer {
 <section id="contact">
 
   <div class="section-bar">
+
     <span>Contact</span>
+    <span>03 / Get in touch</span>
+
   </div>
 
   <div class="split">
@@ -1258,15 +1726,22 @@ footer {
     <div class="copy">
 
       <p>
+
         Looking for someone to plan, shoot and edit
         your brand’s social media content?
+
+      </p>
+
+      <p>
+
         Let’s create something together.
+
       </p>
 
       <a class="contact-link"
          href="https://www.instagram.com/elenezakk/"
          target="_blank"
-         rel="noopener">
+         rel="noopener noreferrer">
 
         Message @elenezakk ↗
 
@@ -1280,11 +1755,16 @@ footer {
 
 </main>
 
+<!-- FOOTER -->
+
 <footer>
 
   <div class="section-bar">
-    <span>Elene Zakariadze</span>
+
+    <span>© Elene Zakariadze 2026</span>
+
     <a href="#top">Back to top ↑</a>
+
   </div>
 
 </footer>
@@ -1293,7 +1773,8 @@ footer {
 
 <!-- EXPERIENCE POPUP -->
 
-<dialog id="experienceDialog" aria-label="Work experience">
+<dialog id="experienceDialog"
+        aria-label="Work experience">
 
   <div class="experience-content">
 
@@ -1303,9 +1784,12 @@ footer {
 
         <span>Work experience</span>
 
-        <button onclick="closeExperience()"
+        <button type="button"
+                onclick="closeExperience()"
                 aria-label="Close">
+
           ✕
+
         </button>
 
       </div>
@@ -1314,16 +1798,28 @@ footer {
            aria-live="polite">
       </div>
 
+      <div class="experience-progress">
+
+        <div id="progressBar"></div>
+
+      </div>
+
       <div class="experience-bottom">
 
-        <button onclick="changeExperience(-1)">
+        <button type="button"
+                onclick="changeExperience(-1)">
+
           ← Prev
+
         </button>
 
         <span id="pageNumber"></span>
 
-        <button onclick="changeExperience(1)">
+        <button type="button"
+                onclick="changeExperience(1)">
+
           Next →
+
         </button>
 
       </div>
@@ -1336,12 +1832,16 @@ footer {
 
 <!-- SCREENSHOT POPUP -->
 
-<dialog id="imageDialog">
+<dialog id="imageDialog"
+        aria-label="Analytics screenshot">
 
-  <button class="image-close"
+  <button type="button"
+          class="image-close"
           onclick="document.getElementById('imageDialog').close()"
           aria-label="Close">
+
     ×
+
   </button>
 
   <img id="fullImage" alt="Analytics screenshot">
@@ -1350,88 +1850,118 @@ footer {
 
 <script>
 
-/* WORK EXPERIENCE DATA */
+/* WORK EXPERIENCE */
 
 const experiences = [
 
   {
     company: "English Language School SK",
+
     position: "Digital Marketer",
+
     date: "Sep 2026 – Present",
+
     description:
-      "Managing social media accounts, developing editorial calendars, creating content and running Facebook and Instagram advertising campaigns to attract new students."
+      "I manage the school’s social media accounts, develop editorial calendars, create content for prospective students and run Facebook and Instagram advertising campaigns."
   },
 
   {
     company: "TV Pirveli",
+
     position: "Social Media Manager — Entertainment",
+
     date: "Nov 2025 – Present",
+
     description:
-      "Managing social media for Dilis LIVE, Shuadghe LIVE and Pirveli Studio. Editing short videos, writing captions and tracking audience engagement."
+      "I manage social media for Dilis LIVE, Shuadghe LIVE and Pirveli Studio. I select and edit short videos, write captions and track audience engagement on Facebook and Instagram."
   },
 
   {
     company: "TV Pirveli",
-    position: "Social Media & Multimedia Manager",
+
+    position: "Social Media & Multimedia Manager — News and Current Affairs",
+
     date: "May 2025 – Present",
+
     description:
-      "Managing digital coverage of news and political programs. Adapting interviews and live broadcasts for social media, coordinating publishing and analyzing content performance."
+      "I manage digital coverage of news and political programs, adapt interviews and live broadcasts for social media, coordinate daily publishing and analyze reach, engagement and watch time."
   },
 
   {
     company: "Skyprint",
+
     position: "Social Media Manager",
+
     date: "Dec 2025 – Mar 2026",
+
     description:
-      "Developed the social media strategy for an astrology application. Created daily content, edited photos and videos and prepared performance reports."
+      "I developed the social media strategy for an astrology application, planned daily content, wrote copy, edited photos and videos and prepared performance reports."
   },
 
   {
     company: "Webapp & Bookinghub",
+
     position: "Social Media Manager & Content Creator",
+
     date: "Nov 2024 – May 2025",
+
     description:
-      "Managed social accounts and communities, developed creative briefs, filmed and edited videos and monitored content performance."
+      "I managed social accounts and communities, prepared editorial calendars and creative briefs, filmed and edited videos of events and training sessions and monitored content performance."
   },
 
   {
     company: "Dialogi",
+
     position: "Social Media Manager & Content Creator",
+
     date: "Nov 2024 – May 2025",
+
     description:
-      "Developed content strategies and created visual and video content for Facebook, Instagram, LinkedIn and TikTok."
+      "I developed content strategies and created posts, graphics and videos for Facebook, Instagram, LinkedIn and TikTok. I collaborated on visual materials and reviewed content performance."
   },
 
   {
     company: "Mtavari Arkhi",
-    position: "Social Media Manager",
+
+    position: "Social Media Manager — News and Current Affairs",
+
     date: "Feb 2022 – Nov 2024",
+
     description:
-      "Managed Facebook and YouTube live broadcasts, published breaking news and collaborated with video editors and graphic designers."
+      "I managed Facebook and YouTube live broadcasts for news bulletins and talk shows, published breaking news and collaborated with video editors and graphic designers."
   },
 
   {
     company: "Mtavari Arkhi",
+
     position: "Digital Journalist",
+
     date: "Sep 2021 – Feb 2022",
+
     description:
-      "Monitored developing news stories and adapted television reports into digital articles for the newsroom website."
+      "I monitored developing news stories and adapted television reports into digital articles for the newsroom website."
   },
 
   {
     company: "Georgian National University SEU",
+
     position: "Social Media Manager",
+
     date: "Sep 2018 – Sep 2020",
+
     description:
-      "Managed university social media channels, covered academic and cultural events and contributed to content strategy."
+      "I managed the university’s social media channels, covered academic and cultural events and contributed to the content strategy by tracking emerging digital trends."
   },
 
   {
     company: "Rustavi 2",
+
     position: "Digital Journalism Intern",
+
     date: "2018",
+
     description:
-      "Researched news stories and adapted television coverage for online publication."
+      "I researched news stories and adapted television coverage for online publication, developing my skills in digital journalism and storytelling."
   }
 
 ];
@@ -1440,6 +1970,17 @@ let currentExperience = 0;
 
 const experienceDialog =
   document.getElementById("experienceDialog");
+
+const experienceDetails =
+  document.getElementById("experienceDetails");
+
+const pageNumber =
+  document.getElementById("pageNumber");
+
+const progressBar =
+  document.getElementById("progressBar");
+
+/* OPEN FOLDER */
 
 function openExperience() {
 
@@ -1451,31 +1992,55 @@ function openExperience() {
 
 }
 
+/* CLOSE FOLDER */
+
 function closeExperience() {
 
   experienceDialog.close();
 
 }
 
+/* DISPLAY EXPERIENCE */
+
 function renderExperience() {
 
   const job = experiences[currentExperience];
 
-  const details =
-    document.getElementById("experienceDetails");
+  const company = document.createElement("h2");
 
-  details.innerHTML = \`
-    <h2>\${job.company}</h2>
-    <h3>\${job.position}</h3>
-    <small>\${job.date}</small>
-    <p>\${job.description}</p>
-  \`;
+  const position = document.createElement("h3");
 
-  document.getElementById("pageNumber").textContent =
+  const date = document.createElement("small");
+
+  const description = document.createElement("p");
+
+  company.textContent = job.company;
+
+  position.textContent = job.position;
+
+  date.textContent = job.date;
+
+  description.textContent = job.description;
+
+  experienceDetails.replaceChildren(
+    company,
+    position,
+    date,
+    description
+  );
+
+  pageNumber.textContent =
     String(currentExperience + 1).padStart(2, "0")
-    + " / " + experiences.length;
+    + " / " +
+    String(experiences.length).padStart(2, "0");
+
+  progressBar.style.width =
+    ((currentExperience + 1) / experiences.length * 100)
+    + "%";
 
 }
+
+/* CHANGE EXPERIENCE */
 
 function changeExperience(direction) {
 
@@ -1485,25 +2050,31 @@ function changeExperience(direction) {
 
   renderExperience();
 
-  if (!window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches) {
+  if (
+    !window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches
+    && experienceDetails.animate
+  ) {
 
-    document.getElementById("experienceDetails").animate(
+    experienceDetails.animate(
 
       [
         {
           opacity: 0,
-          transform: "translateX(" + direction * 35 + "px)"
+          transform:
+            "translateX(" + direction * 40 +
+            "px) rotate(" + direction * 2 + "deg)"
         },
+
         {
           opacity: 1,
-          transform: "translateX(0)"
+          transform: "translateX(0) rotate(0deg)"
         }
       ],
 
       {
-        duration: 350,
+        duration: 380,
         easing: "ease-out"
       }
 
@@ -1513,49 +2084,88 @@ function changeExperience(direction) {
 
 }
 
-/* KEYBOARD NAVIGATION */
+/* KEYBOARD CONTROLS */
 
 document.addEventListener("keydown", function(event) {
 
   if (!experienceDialog.open) return;
 
   if (event.key === "ArrowRight") {
+
     changeExperience(1);
+
   }
 
   if (event.key === "ArrowLeft") {
+
     changeExperience(-1);
+
   }
 
 });
 
 /* MOBILE SWIPE */
 
-let touchStart = 0;
+let touchStartX = 0;
+let touchStartY = 0;
 
-experienceDialog.addEventListener("touchstart", function(e) {
+experienceDialog.addEventListener(
 
-  touchStart = e.changedTouches[0].screenX;
+  "touchstart",
 
-}, { passive: true });
+  function(event) {
 
-experienceDialog.addEventListener("touchend", function(e) {
+    touchStartX = event.changedTouches[0].screenX;
 
-  const touchEnd = e.changedTouches[0].screenX;
+    touchStartY = event.changedTouches[0].screenY;
 
-  const distance = touchEnd - touchStart;
+  },
 
-  if (Math.abs(distance) > 60) {
-    changeExperience(distance < 0 ? 1 : -1);
-  }
+  { passive: true }
 
-}, { passive: true });
+);
 
-/* SCREENSHOT PREVIEW */
+experienceDialog.addEventListener(
 
-function openImage(src) {
+  "touchend",
 
-  document.getElementById("fullImage").src = src;
+  function(event) {
+
+    const touchEndX = event.changedTouches[0].screenX;
+
+    const touchEndY = event.changedTouches[0].screenY;
+
+    const distanceX = touchEndX - touchStartX;
+
+    const distanceY = touchEndY - touchStartY;
+
+    if (
+      Math.abs(distanceX) > 65 &&
+      Math.abs(distanceX) > Math.abs(distanceY)
+    ) {
+
+      changeExperience(distanceX < 0 ? 1 : -1);
+
+    }
+
+  },
+
+  { passive: true }
+
+);
+
+/* OPEN SCREENSHOTS */
+
+function openImage(image) {
+
+  if (!image.naturalWidth) return;
+
+  const fullImage =
+    document.getElementById("fullImage");
+
+  fullImage.src = image.src;
+
+  fullImage.alt = image.alt;
 
   document.getElementById("imageDialog").showModal();
 
@@ -1563,51 +2173,38 @@ function openImage(src) {
 
 /* CLOSE POPUPS */
 
-document.querySelectorAll("dialog").forEach(function(dialog) {
+document.querySelectorAll("dialog").forEach(
 
-  dialog.addEventListener("click", function(event) {
+  function(dialog) {
 
-    if (event.target === dialog) {
-      dialog.close();
-    }
+    dialog.addEventListener("click", function(event) {
 
-  });
+      if (event.target === dialog) {
 
-});
+        dialog.close();
 
-/* MISSING VIDEOS */
+      }
 
-document.querySelectorAll(".video-card video")
-  .forEach(function(video) {
+    });
 
-    function showPlaceholder() {
+  }
 
-      video.hidden = true;
+);
 
-      video.parentElement.querySelector(
-        ".video-placeholder"
-      ).hidden = false;
+/* SCREENSHOT PLACEHOLDERS */
 
-    }
+document.querySelectorAll(".result-image img").forEach(
 
-    video.addEventListener("error", showPlaceholder);
-
-    if (video.error) {
-      showPlaceholder();
-    }
-
-  });
-
-/* MISSING SCREENSHOTS */
-
-document.querySelectorAll(".result-image img")
-  .forEach(function(image) {
+  function(image) {
 
     function showPlaceholder() {
 
-      image.hidden = true;
+      const container =
+        image.closest(".result-image");
 
-      image.parentElement.querySelector(
+      container.querySelector("button").hidden = true;
+
+      container.querySelector(
         ".result-placeholder"
       ).hidden = false;
 
@@ -1616,45 +2213,70 @@ document.querySelectorAll(".result-image img")
     image.addEventListener("error", showPlaceholder);
 
     if (image.complete && !image.naturalWidth) {
+
       showPlaceholder();
+
     }
 
-  });
+  }
 
-/* SCROLL ANIMATION */
+);
 
-if ("IntersectionObserver" in window) {
+/* SCROLL ANIMATIONS */
 
-  const observer = new IntersectionObserver(function(entries) {
+if (
+  "IntersectionObserver" in window &&
+  !window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches
+) {
 
-    entries.forEach(function(entry) {
+  const observer = new IntersectionObserver(
 
-      if (entry.isIntersecting) {
+    function(entries) {
 
-        entry.target.classList.add("visible");
+      entries.forEach(function(entry) {
 
-        observer.unobserve(entry.target);
+        if (entry.isIntersecting) {
 
-      }
+          entry.target.classList.add("visible");
 
-    });
+          observer.unobserve(entry.target);
 
-  }, {
-    threshold: 0.05
-  });
+        }
 
-  document.querySelectorAll("main section:not(.hero)")
-    .forEach(function(section) {
+      });
+
+    },
+
+    {
+      threshold: 0.01,
+      rootMargin: "0px 0px 70px 0px"
+    }
+
+  );
+
+  document.querySelectorAll(
+    "main section:not(.hero)"
+  ).forEach(function(section) {
+
+    if (
+      section.getBoundingClientRect().top
+      >= window.innerHeight
+    ) {
 
       section.classList.add("reveal");
 
       observer.observe(section);
 
-    });
+    }
+
+  });
 
 }
 
 </script>
 
 </body>
+
 </html>
