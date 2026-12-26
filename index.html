@@ -1,11 +1,13 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Elene Zakariadze, social media manager and content creator. Selected work in television, education and short-form video.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Elene Zakariadze — Portfolio</title>
+
 <style>
+
 :root {
   --paper: #fffff2;
   --ink: #323234;
@@ -13,495 +15,1646 @@
   --sky: #36a9e2;
   --line: #bdbeb4;
 }
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font: 16px/1.5 Arial, sans-serif;
+  font-family: Arial, sans-serif;
+  line-height: 1.5;
 }
-a { color: inherit; }
-a:focus-visible, summary:focus-visible, button:focus-visible {
-  outline: 3px solid currentColor;
-  outline-offset: 5px;
+
+a {
+  color: inherit;
+  text-decoration: none;
 }
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
 .wrap {
   max-width: 1220px;
   margin: auto;
-  padding-inline: clamp(20px, 5vw, 72px);
+  padding: 0 clamp(20px, 5vw, 72px);
 }
-nav, .section-bar {
+
+nav {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 16px;
+  padding: 22px 0;
   border-bottom: 1px solid var(--line);
-  padding: 18px 0;
-  font: 12px/1.4 monospace;
+  font: 13px monospace;
+  letter-spacing: 1px;
   text-transform: uppercase;
-  letter-spacing: .08em;
+  flex-wrap: wrap;
+  gap: 15px;
 }
-nav div { display: flex; flex-wrap: wrap; gap: clamp(13px, 3vw, 34px); }
-nav a { text-decoration: none; }
-nav a:hover { text-decoration: underline; }
-section {
-  scroll-margin-top: 20px;
-  margin-bottom: clamp(48px, 7vw, 90px);
+
+nav div {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
 }
-.section-bar { margin-bottom: 25px; }
-h1, h2, p { margin: 0; }
-h2 {
+
+nav a:hover {
   color: var(--blue);
-  font-size: clamp(39px, 7vw, 98px);
-  line-height: .93;
-  letter-spacing: -.075em;
 }
-.hero { padding-top: clamp(28px, 5vw, 65px); }
+
+section {
+  margin-bottom: 90px;
+  scroll-margin-top: 25px;
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+h2 {
+  font-size: clamp(42px, 7vw, 95px);
+  letter-spacing: -.075em;
+  line-height: .95;
+  color: var(--blue);
+}
+
+.hero {
+  padding-top: 60px;
+}
+
 .hero h1 {
-  position: relative;
-  z-index: 1;
-  font-size: clamp(58px, 16vw, 200px);
+  font-size: clamp(65px, 16vw, 205px);
   line-height: .88;
   letter-spacing: -.085em;
+  font-weight: 700;
+  animation: arrive .8s ease both;
 }
+
 .hero-stage {
   display: grid;
   grid-template-columns: 1fr minmax(0, 2.1fr) 1fr;
   align-items: center;
   gap: 16px;
-  margin: -.7vw 0 35px;
-  min-height: 340px;
+  min-height: 420px;
+  margin-top: 30px;
 }
+
 .identity strong {
   display: block;
-  margin-bottom: 10px;
-  font-size: clamp(21px, 3vw, 39px);
+  font-size: clamp(24px, 3vw, 40px);
   line-height: .96;
   letter-spacing: -.055em;
+  margin-bottom: 12px;
 }
+
+.identity p {
+  font-size: 16px;
+}
+
 .note {
   position: relative;
-  z-index: 2;
-  align-self: end;
-  margin: 0 0 35px -38px;
-  padding: 16px;
-  border-radius: 12px;
+  z-index: 8;
   background: var(--ink);
   color: var(--paper);
-  font-size: 14px;
+  padding: 18px;
+  border-radius: 12px;
   transform: rotate(-8deg);
-  box-shadow: 0 10px 24px #17222c24;
+  font-size: 14px;
+  margin-left: -38px;
+  align-self: end;
+  margin-bottom: 35px;
+  box-shadow: 0 15px 30px #00000020;
+  transition: .4s;
 }
+
+.note:hover {
+  transform: rotate(0deg) translateY(-8px);
+}
+
+/* WORK EXPERIENCE FOLDER */
+
 .folder-scene {
   position: relative;
-  z-index: 2;
-  min-height: clamp(235px, 32vw, 390px);
-  margin-top: 45px;
-  perspective: 900px;
+  height: clamp(280px, 33vw, 390px);
+  margin-top: 50px;
+  perspective: 1000px;
+  animation: arrive 1s ease both;
 }
-.folder-back, .folder-front {
-  position: absolute;
-  border-radius: 22px;
-}
+
 .folder-back {
+  position: absolute;
   inset: 0 5% 4%;
   background: var(--blue);
+  border-radius: 22px;
 }
+
 .folder-back::before {
   content: "";
   position: absolute;
-  top: -21px;
+  top: -22px;
   left: 0;
   width: 42%;
-  height: 44px;
-  border-radius: 15px 24px 0 0;
+  height: 48px;
   background: var(--blue);
+  border-radius: 17px 25px 0 0;
 }
+
+.paper {
+  position: absolute;
+  width: 79%;
+  height: 79%;
+  left: 10%;
+  top: 10%;
+  padding: 22px;
+  background: var(--paper);
+  border: 1px solid #00000020;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px #00000015;
+  transition: transform .6s cubic-bezier(.2,.8,.25,1);
+  overflow: hidden;
+}
+
+.paper small {
+  display: block;
+  font: 11px monospace;
+  margin-bottom: 12px;
+  color: var(--blue);
+  letter-spacing: 1px;
+}
+
+.paper strong {
+  display: block;
+  font-size: clamp(17px, 2vw, 25px);
+  letter-spacing: -.05em;
+  line-height: 1.1;
+}
+
+.paper p {
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+.paper-one {
+  transform: rotate(-13deg) translate(-5%, -5%);
+  background: #f5ead9;
+}
+
+.paper-two {
+  transform: rotate(12deg) translate(5%, -8%);
+  background: #dceeff;
+}
+
+.paper-three {
+  transform: rotate(-7deg) translate(-3%, -8%);
+  background: #ffffff;
+}
+
+.paper-four {
+  transform: rotate(6deg) translate(4%, -3%);
+  background: #f2f1e7;
+}
+
+.paper-five {
+  transform: rotate(-4deg);
+}
+
+.folder-scene:hover .paper-one {
+  transform: rotate(-18deg) translate(-8%, -12%);
+}
+
+.folder-scene:hover .paper-two {
+  transform: rotate(17deg) translate(8%, -15%);
+}
+
+.folder-scene:hover .paper-three {
+  transform: rotate(-10deg) translate(-4%, -16%);
+}
+
+.folder-scene:hover .paper-four {
+  transform: rotate(9deg) translate(6%, -10%);
+}
+
+.folder-scene:hover .paper-five {
+  transform: rotate(-5deg) translateY(-10%);
+}
+
 .folder-front {
-  inset: 24% 0 0;
+  position: absolute;
+  inset: 32% 0 0;
   background: var(--sky);
-  transform-origin: center bottom;
-  transition: transform .55s cubic-bezier(.2, .8, .25, 1);
-  box-shadow: 0 16px 34px #174c7540;
+  border-radius: 22px;
+  box-shadow: 0 18px 35px #174c7540;
+  transition: .5s;
   pointer-events: none;
 }
+
 .folder-front::after {
   content: "";
   position: absolute;
   inset: 12px;
-  border: 1px solid #ffffff4d;
-  border-radius: 14px;
+  border: 1px solid #ffffff70;
+  border-radius: 15px;
 }
 
-.folder-scene {margin-top:78px}
-.folder-front {top:35%}
-.sheet {
- position:absolute;left:10%;width:80%;height:78%;top:11%;
- border-radius:10px;padding:4% 5%;background:var(--paper);
- border:1px solid #32323433;box-shadow:0 3px 12px #14233624;
- transform:rotate(-4deg);transition:transform .45s;
- font:bold clamp(16px,2vw,26px)/1.15 Arial;letter-spacing:-.045em;
+.folder-scene:hover .folder-front {
+  transform: translateY(7px);
 }
-.sheet small {display:block;font:11px monospace;letter-spacing:.05em;margin-bottom:7px;color:var(--blue)}
-.sheet:nth-child(2){transform:translate(-4%,-8%) rotate(-11deg);background:#f6edda}
-.sheet:nth-child(3){transform:translate(5%,-12%) rotate(9deg);background:#e1f2ff}
-.sheet:nth-child(4){transform:translate(1%,-6%) rotate(3deg)}
-.folder-scene:hover .sheet:nth-child(5){transform:translateY(-7%) rotate(-6deg)}
-.folder-trigger::after {content:"";position:absolute;inset:0}
-.folder-trigger {position:absolute;inset:0;width:100%;background:none;border:0;cursor:pointer;text-align:left}
-.folder-trigger span {position:absolute;bottom:9%;left:7%;border-radius:50px;padding:12px 17px;background:var(--ink);color:white;font:bold 15px Arial}
-.folder-trigger:hover span {background:var(--blue)}
-.folder-trigger b {position:absolute;right:7%;bottom:12%;font:12px monospace;color:#103756}
-dialog {border:0;padding:0;background:transparent;color:var(--ink);width:min(94vw,580px);max-height:94dvh}
-dialog::backdrop {background:#102335ae;backdrop-filter:blur(5px)}
-#book {padding:22px 15px 12px}
-.page {background:var(--paper);border-radius:13px;padding:clamp(20px,5vw,38px);box-shadow:0 12px 30px #10233530}
-#book .page {box-shadow:5px -6px #e1f2ff,10px -12px #fff9de,0 10px 0 var(--sky)}
-.row {display:flex;align-items:center;justify-content:space-between;gap:6px;font:12px monospace;text-transform:uppercase}
-.row button,.edit button {border:0;border-radius:30px;padding:10px 14px;color:white;background:var(--ink);font:bold 14px Arial;cursor:pointer}
-.row button:hover,.edit button:hover {background:var(--blue)}
-#entry {min-height:245px;padding:25px 0;border-block:1px solid var(--line);margin:15px 0}
-#entry h2 {font-size:clamp(30px,5vw,52px);letter-spacing:-.055em;line-height:1}
-#entry h3 {margin:14px 0 4px;line-height:1.2}
-#entry small {font:13px monospace}
-#entry p {margin-top:16px}
+
+.folder-button {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  z-index: 6;
+}
+
+.folder-button span {
+  position: absolute;
+  bottom: 9%;
+  left: 7%;
+  background: var(--ink);
+  color: white;
+  padding: 14px 20px;
+  border-radius: 50px;
+  font-size: 15px;
+  font-weight: bold;
+  transition: .3s;
+}
+
+.folder-button:hover span {
+  transform: translateY(-4px);
+  background: var(--blue);
+}
+
+.file-count {
+  position: absolute;
+  bottom: 12%;
+  right: 8%;
+  font: 12px monospace;
+  color: #123c58;
+  text-transform: uppercase;
+}
+
+/* EXPERIENCE WINDOW */
+
+dialog {
+  border: none;
+  padding: 0;
+  background: transparent;
+  width: min(570px, 92vw);
+  max-height: 92vh;
+  color: var(--ink);
+}
+
+dialog::backdrop {
+  background: #172333a8;
+  backdrop-filter: blur(6px);
+}
+
+.experience-content {
+  padding: 25px 15px 20px;
+}
+
+.experience-page {
+  background: var(--paper);
+  border-radius: 15px;
+  padding: clamp(22px, 5vw, 40px);
+  box-shadow:
+    5px -7px #dceeff,
+    10px -14px #f5ead9,
+    0 12px var(--sky);
+}
+
+.experience-top,
+.experience-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: 12px monospace;
+  text-transform: uppercase;
+  gap: 10px;
+}
+
+.experience-page button {
+  background: var(--ink);
+  color: white;
+  border: none;
+  padding: 11px 17px;
+  border-radius: 50px;
+  transition: .3s;
+}
+
+.experience-page button:hover {
+  background: var(--blue);
+}
+
+#experienceDetails {
+  min-height: 260px;
+  padding: 30px 0;
+  margin: 20px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+#experienceDetails h2 {
+  font-size: clamp(32px, 5vw, 52px);
+  margin-bottom: 18px;
+  letter-spacing: -.055em;
+}
+
+#experienceDetails h3 {
+  font-size: 19px;
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+
+#experienceDetails small {
+  font: 13px monospace;
+  color: #777;
+}
+
+#experienceDetails p {
+  margin-top: 18px;
+  font-size: 16px;
+}
+
+/* ABOUT */
+
+.section-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+  padding: 18px 0;
+  margin-bottom: 30px;
+  font: 12px monospace;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
 .split {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 28px;
+  gap: 35px;
   align-items: center;
 }
-.copy { max-width: 49ch; }
-.copy p + p { margin-top: 14px; }
-.blue-block {
-  padding: clamp(22px, 5vw, 62px);
-  border-radius: 0 14px 14px 14px;
-  background: var(--blue);
-  color: white;
+
+.copy {
+  max-width: 48ch;
+  font-size: 18px;
 }
-.blue-block h2 { color: white; margin-bottom: 24px; }
+
+.copy p + p {
+  margin-top: 18px;
+}
+
+/* VIDEO PORTFOLIO */
+
 .folder-tab {
   display: table;
-  padding: 9px 30px 7px 15px;
-  border-radius: 12px 18px 0 0;
+  padding: 12px 35px 9px 20px;
+  border-radius: 14px 20px 0 0;
   background: var(--blue);
   color: white;
   font: 12px monospace;
+  letter-spacing: 1px;
   text-transform: uppercase;
 }
-.showreel {
+
+.blue-block {
+  padding: clamp(22px, 5vw, 60px);
+  background: var(--blue);
+  border-radius: 0 22px 22px 22px;
+  color: white;
+}
+
+.blue-block h2 {
+  color: white;
+  margin-bottom: 40px;
+}
+
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.video-card {
+  position: relative;
+  background: var(--ink);
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 9 / 16;
+  transition: .4s;
+  box-shadow: 0 12px 25px #00000020;
+}
+
+.video-card:hover {
+  transform: translateY(-8px);
+}
+
+.video-card video {
   display: block;
   width: 100%;
-  max-width: 760px;
-  aspect-ratio: 16 / 9;
-  border-radius: 12px;
-  background: var(--ink);
+  height: 100%;
+  object-fit: cover;
 }
 
-.screenshots {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px;margin-top:30px}
-.shot {display:flex;flex-direction:column;background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden;padding:0;font:inherit;color:inherit;text-align:left}
-.shot img {width:100%;height:310px;object-fit:contain;background:#f3f3ed}
-.shot span {padding:16px;font-weight:bold}
-button.shot {cursor:zoom-in;transition:transform .2s}
-button.shot:hover {transform:translateY(-5px)}
-#zoom {width:fit-content;max-width:96vw;background:var(--paper);border-radius:12px;padding:10px}
-#zoom img {display:block;max-width:90vw;max-height:78dvh;object-fit:contain;margin-top:8px}
-.edit {padding:18px;background:#dfeffc;border-radius:12px;margin-top:18px}
-.edit input {width:100%;padding:9px;margin:5px 0 12px}
-.edit button {margin:5px}
-[hidden]{display:none!important}
-#film {position:relative;background:var(--ink);border-radius:12px;overflow:hidden;display:grid;place-items:center;aspect-ratio:16/9;max-width:760px;margin:auto}
-#film p {text-align:center;font:14px monospace;letter-spacing:.1em}
-#film p::before {content:"▷";display:block;font:55px Arial}
-.stats {justify-content:center}
-.stat {background:#dbeefe!important}
-@media(max-width:480px){nav div{width:100%;justify-content:space-between;gap:4px;font-size:11px}.folder-trigger b{display:none}.identity{font-size:13px}.note{padding:10px}.sheet{font-size:16px}}
-.stats { display: flex; gap: 12px; flex-wrap: wrap; }
-.stat {
+.video-placeholder {
+  position: absolute;
+  inset: 0;
   display: grid;
-  align-content: center;
-  width: clamp(125px, 17vw, 172px);
-  aspect-ratio: 1;
-  padding: 10px;
-  border-radius: 50%;
-  background: #d5d5d7;
+  place-content: center;
   text-align: center;
+  background: #323234;
+  color: white;
 }
-.stat strong { font-size: clamp(34px, 5vw, 56px); line-height: 1; letter-spacing: -.06em; }
-.stat span { font-size: 13px; margin-top: 7px; }
-.contact-link {
-  display: inline-block;
-  margin-top: 16px;
-  padding: 12px 18px;
-  border-radius: 8px;
+
+.video-placeholder span {
+  font-size: 55px;
+}
+
+.video-placeholder p {
+  font: 12px monospace;
+  letter-spacing: 1px;
+  margin-top: 12px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* RESULTS */
+
+.results-heading {
+  margin-bottom: 40px;
+}
+
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: clamp(130px, 17vw, 185px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  text-align: center;
+  padding: 15px;
+  background: #dceeff;
+  transition: .4s;
+}
+
+.stat:nth-child(2) {
+  background: var(--sky);
+  color: var(--ink);
+}
+
+.stat:hover {
+  transform: rotate(-6deg) scale(1.05);
+}
+
+.stat strong {
+  font-size: clamp(34px, 5vw, 58px);
+  letter-spacing: -.07em;
+  line-height: 1;
+}
+
+.stat span {
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 50px;
+}
+
+.result-card {
+  background: white;
+  border: 1px solid #00000015;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px #00000008;
+  transition: .4s;
+}
+
+.result-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 35px #00000015;
+}
+
+.result-image {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background: #e8f3fb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.result-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  cursor: zoom-in;
+}
+
+.result-placeholder {
+  text-align: center;
+  color: var(--blue);
+  font: 13px monospace;
+}
+
+.result-placeholder span {
+  display: block;
+  font-size: 45px;
+  margin-bottom: 10px;
+}
+
+.result-info {
+  padding: 22px;
+}
+
+.result-info small {
+  font: 11px monospace;
+  text-transform: uppercase;
+  color: var(--blue);
+  letter-spacing: 1px;
+}
+
+.result-info h3 {
+  font-size: 28px;
+  line-height: 1.1;
+  letter-spacing: -.05em;
+  margin: 10px 0;
+}
+
+.result-info p {
+  font-size: 14px;
+  color: #656565;
+}
+
+/* SCREENSHOT PREVIEW */
+
+#imageDialog {
+  width: fit-content;
+  max-width: 94vw;
+  background: white;
+  padding: 14px;
+  border-radius: 18px;
+}
+
+#imageDialog img {
+  display: block;
+  max-height: 78vh;
+  max-width: 87vw;
+  object-fit: contain;
+}
+
+.image-close {
+  display: block;
+  margin: 0 0 12px auto;
+  border: 0;
+  border-radius: 50%;
   background: var(--ink);
   color: white;
-  text-decoration: none;
+  width: 38px;
+  height: 38px;
+  font-size: 22px;
 }
-.contact-link:hover { text-decoration: underline; }
-footer { padding-bottom: 24px; }
 
-@media (max-width: 720px) {
-  .hero-stage { grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; min-height: 0; }
-  .folder-scene { grid-column: 1 / -1; grid-row: 2; margin-top: 52px; }
-  .note { align-self: center; justify-self: end; margin: 0; transform: rotate(-4deg); font-size: 12px; }
-  .split { grid-template-columns: 1fr; }
-  .card-art { min-height: 105px; }
+/* CONTACT */
+
+.contact-link {
+  display: inline-block;
+  margin-top: 22px;
+  background: var(--ink);
+  color: white;
+  padding: 15px 23px;
+  border-radius: 50px;
+  font-weight: bold;
+  transition: .3s;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .hero h1 { animation: arrive .65s ease-out both; }
-  .folder-scene { animation: arrive .75s .13s ease-out both; }
-  .hero .note { animation: note-arrive .65s .3s ease-out both; }
-  .motion-ready .reveal {
+
+.contact-link:hover {
+  background: var(--blue);
+  transform: translateY(-4px);
+}
+
+footer {
+  padding-bottom: 25px;
+}
+
+/* ANIMATIONS */
+
+@keyframes arrive {
+  from {
     opacity: 0;
-    transform: translateY(25px);
-    transition: opacity .55s, transform .55s;
+    transform: translateY(30px);
   }
-  .motion-ready .reveal.visible, .motion-ready .reveal:focus-within {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity .8s, transform .8s;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* MOBILE */
+
+@media (max-width: 750px) {
+
+  nav {
+    font-size: 11px;
+  }
+
+  nav div {
+    gap: 16px;
+  }
+
+  .hero {
+    padding-top: 45px;
+  }
+
+  .hero-stage {
+    grid-template-columns: 1fr 1fr;
+    min-height: 0;
+    gap: 15px;
+    margin-top: 35px;
+  }
+
+  .folder-scene {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin-top: 65px;
+    height: 300px;
+  }
+
+  .identity strong {
+    font-size: 27px;
+  }
+
+  .identity p {
+    font-size: 13px;
+  }
+
+  .note {
+    margin: 0;
+    align-self: center;
+    transform: rotate(-5deg);
+    font-size: 12px;
+    padding: 13px;
+  }
+
+  .split {
+    grid-template-columns: 1fr;
+  }
+
+  .video-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .results-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .result-info {
+    padding: 15px;
+  }
+
+  .result-info h3 {
+    font-size: 23px;
+  }
+
+  .copy {
+    font-size: 16px;
+  }
+
+  .paper {
+    padding: 18px;
+  }
+
+  section {
+    margin-bottom: 65px;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  nav div {
+    width: 100%;
+    justify-content: space-between;
+    gap: 5px;
+  }
+
+  .folder-scene {
+    height: 260px;
+  }
+
+  .file-count {
+    display: none;
+  }
+
+  .folder-button span {
+    font-size: 14px;
+    padding: 13px 17px;
+  }
+
+  .video-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .results-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .paper small {
+    margin-bottom: 8px;
+    font-size: 10px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal {
     opacity: 1;
     transform: none;
   }
-  @keyframes arrive {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  @keyframes note-arrive {
-    from { opacity: 0; translate: 0 12px; }
-    to { opacity: 1; translate: 0 0; }
-  }
 }
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-}
+
 </style>
 </head>
 
 <body>
+
 <div class="wrap">
-  <header>
-    <nav aria-label="Main navigation">
-      <a href="#top">Elene Zakariadze</a>
-      <div>
-        <a href="#about">About</a>
 
-        <a href="#work">Videos</a>
-        <a href="#results">Results</a>
-        <a href="#contact">Contact</a>
-      </div>
-    </nav>
-  </header>
+<header>
+  <nav>
+    <a href="#top">Elene Zakariadze</a>
 
-  <main id="top">
-    <section class="hero" aria-labelledby="title">
-      <h1 id="title">Portfolio</h1>
-      <div class="hero-stage">
-        <div class="identity">
-          <strong>Elene<br>Zakariadze</strong>
-          Social Media Manager<br>&amp; Content Creator
-        </div>
-
-        <div class="folder-scene">
-          <div class="folder-back" aria-hidden="true"></div>
-
-          <div class="sheet" aria-hidden="true"></div>
-          <div class="sheet" aria-hidden="true"></div>
-          <div class="sheet" aria-hidden="true"></div>
-          <div class="sheet" aria-hidden="true"><small>WORK EXPERIENCE</small>English Language School SK</div>
-          <div class="folder-front" aria-hidden="true"></div>
-          <button class="folder-trigger" aria-haspopup="dialog" aria-controls="book"><span>Work experience ↗</span><b>10 files</b></button>
-        </div>
-
-        <div class="note">
-          Content strategy<br>Video production<br>Social media analytics
-        </div>
-      </div>
-    </section>
-
-    <section id="about">
-      <div class="section-bar"><span>About</span><span>Based in Tbilisi, Georgia</span></div>
-      <div class="split">
-        <h2>From idea<br>to final cut.</h2>
-        <div class="copy">
-          <p>I’m Elene, a social media manager and content creator with 4+ years of experience across television and digital content.</p>
-          <p>I plan content, write copy, shoot and edit short videos, and use reach, engagement and watch time to decide what to make next.</p>
-        </div>
-      </div>
-    </section>
-
-
-    <section id="work">
-      <div class="section-bar" id="media">Selected videos</div>
-      <div class="folder-tab">Videos</div>
-      <div class="blue-block">
-        <h2>Video portfolio</h2>
-        <div id="film">
-          <video class="showreel" controls playsinline preload="metadata" src="media/showreel.mp4" aria-label="Portfolio showreel"></video>
-          <p hidden>SHOWREEL · COMING SOON</p>
-        </div>
-        <div id="links"></div>
-      </div>
-    </section>
-    <section id="results">
-      <div class="section-bar"><span>Results</span></div>
-      <div class="split">
-        <h2>Reach &amp;<br>growth.</h2>
-        <div class="stats">
-          <div class="stat"><strong>+300%</strong><span>Increase in views</span></div>
-          <div class="stat"><strong>1M</strong><span>Views</span></div>
-        </div>
-      </div>
-
-      <div class="screenshots" id="gallery"></div>
-      <div class="edit" hidden lang="ka">
-        <strong>შედეგების დამატება</strong>
-        <p>აირჩიე სქრინები და მიუწერე თითოეულს შედეგი. ცვლილებების შესანახად ჩამოტვირთე განახლებული HTML. ეს პანელი მხოლოდ ლოკალურ ფაილში ჩანს.</p>
-        <input type="file" multiple accept="image/png,image/jpeg,image/webp" aria-label="სქრინების არჩევა">
-        <div id="captions"></div>
-        <button id="save">ჩამოტვირთე index.html</button>
-      </div>
-    </section>
-    <section id="contact">
-      <div class="section-bar"><span>Contact</span></div>
-      <div class="split">
-        <h2>Work<br>with me.</h2>
-        <div class="copy">
-          <p>Looking for someone to plan, shoot and edit your brand’s social media videos? Send me a message on Instagram.</p>
-          <a class="contact-link" href="https://www.instagram.com/elenezakk/">Message @elenezakk ↗</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="section-bar">
-      <span>Elene Zakariadze</span>
-      <a href="#top">Back to top ↑</a>
+    <div>
+      <a href="#about">About</a>
+      <a href="#videos">Videos</a>
+      <a href="#results">Results</a>
+      <a href="#contact">Contact</a>
     </div>
-  </footer>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+
+<section class="hero">
+
+  <h1>Portfolio</h1>
+
+  <div class="hero-stage">
+
+    <div class="identity">
+      <strong>Elene<br>Zakariadze</strong>
+      <p>Social Media Manager<br>& Content Creator</p>
+    </div>
+
+    <!-- WORK EXPERIENCE FOLDER -->
+
+    <div class="folder-scene">
+
+      <div class="folder-back"></div>
+
+      <div class="paper paper-one" aria-hidden="true">
+        <small>WORK EXPERIENCE / 05</small>
+        <strong>Webapp & Bookinghub</strong>
+      </div>
+
+      <div class="paper paper-two" aria-hidden="true">
+        <small>WORK EXPERIENCE / 04</small>
+        <strong>Skyprint</strong>
+      </div>
+
+      <div class="paper paper-three" aria-hidden="true">
+        <small>WORK EXPERIENCE / 03</small>
+        <strong>TV Pirveli</strong>
+      </div>
+
+      <div class="paper paper-four" aria-hidden="true">
+        <small>WORK EXPERIENCE / 02</small>
+        <strong>TV Pirveli</strong>
+      </div>
+
+      <div class="paper paper-five" aria-hidden="true">
+        <small>WORK EXPERIENCE / 01</small>
+        <strong>English Language School SK</strong>
+        <p>Digital Marketer</p>
+      </div>
+
+      <div class="folder-front"></div>
+
+      <button class="folder-button"
+              onclick="openExperience()"
+              aria-haspopup="dialog">
+
+        <span>Work experience ↗</span>
+
+        <div class="file-count">
+          10 files
+        </div>
+
+      </button>
+
+    </div>
+
+    <div class="note">
+      Content strategy<br>
+      Video production<br>
+      Social media analytics
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+  <div class="section-bar">
+    <span>About</span>
+    <span>Based in Tbilisi, Georgia</span>
+  </div>
+
+  <div class="split">
+
+    <h2>From idea<br>to final cut.</h2>
+
+    <div class="copy">
+
+      <p>
+        I’m Elene, a social media manager and content
+        creator with over six years of experience across
+        television, digital marketing and content production.
+      </p>
+
+      <p>
+        I develop content strategies, write copy, shoot
+        and edit videos, and turn ideas into content
+        that connects with people.
+      </p>
+
+      <p>
+        I use reach, engagement and watch time to
+        understand what audiences love and what to
+        create next.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- VIDEO PORTFOLIO -->
+
+<section id="videos">
+
+  <div class="section-bar">
+    <span>Selected videos</span>
+    <span>01 / Creative work</span>
+  </div>
+
+  <div class="folder-tab">
+    Videos
+  </div>
+
+  <div class="blue-block">
+
+    <h2>Video portfolio</h2>
+
+    <div class="video-grid">
+
+      <!-- VIDEO 1 -->
+
+      <div class="video-card">
+        <video controls playsinline preload="metadata"
+               src="media/showreel.mp4">
+        </video>
+
+        <div class="video-placeholder" hidden>
+          <span>▷</span>
+          <p>VIDEO 01</p>
+        </div>
+      </div>
+
+      <!-- VIDEO 2 -->
+
+      <div class="video-card">
+        <video controls playsinline preload="metadata"
+               src="media/video2.mp4">
+        </video>
+
+        <div class="video-placeholder" hidden>
+          <span>▷</span>
+          <p>VIDEO 02</p>
+        </div>
+      </div>
+
+      <!-- VIDEO 3 -->
+
+      <div class="video-card">
+        <video controls playsinline preload="metadata"
+               src="media/video3.mp4">
+        </video>
+
+        <div class="video-placeholder" hidden>
+          <span>▷</span>
+          <p>VIDEO 03</p>
+        </div>
+      </div>
+
+      <!-- VIDEO 4 -->
+
+      <div class="video-card">
+        <video controls playsinline preload="metadata"
+               src="media/video4.mp4">
+        </video>
+
+        <div class="video-placeholder" hidden>
+          <span>▷</span>
+          <p>VIDEO 04</p>
+        </div>
+      </div>
+
+      <!-- VIDEO 5 -->
+
+      <div class="video-card">
+        <video controls playsinline preload="metadata"
+               src="media/video5.mp4">
+        </video>
+
+        <div class="video-placeholder" hidden>
+          <span>▷</span>
+          <p>VIDEO 05</p>
+        </div>
+      </div>
+
+      <!-- VIDEO 6 -->
+
+      <div class="video-card">
+        <video controls playsinline preload="metadata"
+               src="media/video6.mp4">
+        </video>
+
+        <div class="video-placeholder" hidden>
+          <span>▷</span>
+          <p>VIDEO 06</p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- RESULTS & ANALYTICS -->
+
+<section id="results">
+
+  <div class="section-bar">
+    <span>Results & Analytics</span>
+    <span>02 / Performance</span>
+  </div>
+
+  <div class="split results-heading">
+
+    <h2>Reach &<br>growth.</h2>
+
+    <div class="stats">
+
+      <div class="stat">
+        <strong>+300%</strong>
+        <span>Increase in views</span>
+      </div>
+
+      <div class="stat">
+        <strong>1M</strong>
+        <span>Views</span>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="results-grid">
+
+    <!-- SCREENSHOT 1 -->
+
+    <div class="result-card">
+
+      <div class="result-image">
+
+        <img src="media/analytics-1.jpg"
+             alt="Instagram video views"
+             onclick="openImage(this.src)">
+
+        <div class="result-placeholder" hidden>
+          <span>↗</span>
+          VIDEO VIEWS
+        </div>
+
+      </div>
+
+      <div class="result-info">
+        <small>Instagram</small>
+        <h3>Video views</h3>
+        <p>Organic video performance</p>
+      </div>
+
+    </div>
+
+    <!-- SCREENSHOT 2 -->
+
+    <div class="result-card">
+
+      <div class="result-image">
+
+        <img src="media/analytics-2.jpg"
+             alt="Facebook audience reach"
+             onclick="openImage(this.src)">
+
+        <div class="result-placeholder" hidden>
+          <span>↗</span>
+          AUDIENCE REACH
+        </div>
+
+      </div>
+
+      <div class="result-info">
+        <small>Facebook</small>
+        <h3>Audience reach</h3>
+        <p>Content visibility and discovery</p>
+      </div>
+
+    </div>
+
+    <!-- SCREENSHOT 3 -->
+
+    <div class="result-card">
+
+      <div class="result-image">
+
+        <img src="media/analytics-3.jpg"
+             alt="Instagram engagement"
+             onclick="openImage(this.src)">
+
+        <div class="result-placeholder" hidden>
+          <span>↗</span>
+          ENGAGEMENT
+        </div>
+
+      </div>
+
+      <div class="result-info">
+        <small>Instagram</small>
+        <h3>Engagement</h3>
+        <p>Likes, comments, shares and saves</p>
+      </div>
+
+    </div>
+
+    <!-- SCREENSHOT 4 -->
+
+    <div class="result-card">
+
+      <div class="result-image">
+
+        <img src="media/analytics-4.jpg"
+             alt="TikTok performance"
+             onclick="openImage(this.src)">
+
+        <div class="result-placeholder" hidden>
+          <span>↗</span>
+          VIDEO PERFORMANCE
+        </div>
+
+      </div>
+
+      <div class="result-info">
+        <small>TikTok</small>
+        <h3>Video performance</h3>
+        <p>Views and audience retention</p>
+      </div>
+
+    </div>
+
+    <!-- SCREENSHOT 5 -->
+
+    <div class="result-card">
+
+      <div class="result-image">
+
+        <img src="media/analytics-5.jpg"
+             alt="Instagram follower growth"
+             onclick="openImage(this.src)">
+
+        <div class="result-placeholder" hidden>
+          <span>↗</span>
+          FOLLOWER GROWTH
+        </div>
+
+      </div>
+
+      <div class="result-info">
+        <small>Instagram</small>
+        <h3>Follower growth</h3>
+        <p>Audience development over time</p>
+      </div>
+
+    </div>
+
+    <!-- SCREENSHOT 6 -->
+
+    <div class="result-card">
+
+      <div class="result-image">
+
+        <img src="media/analytics-6.jpg"
+             alt="Meta campaign results"
+             onclick="openImage(this.src)">
+
+        <div class="result-placeholder" hidden>
+          <span>↗</span>
+          CAMPAIGN RESULTS
+        </div>
+
+      </div>
+
+      <div class="result-info">
+        <small>Meta Ads</small>
+        <h3>Campaign results</h3>
+        <p>Paid advertising performance</p>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+  <div class="section-bar">
+    <span>Contact</span>
+  </div>
+
+  <div class="split">
+
+    <h2>Work<br>with me.</h2>
+
+    <div class="copy">
+
+      <p>
+        Looking for someone to plan, shoot and edit
+        your brand’s social media content?
+        Let’s create something together.
+      </p>
+
+      <a class="contact-link"
+         href="https://www.instagram.com/elenezakk/"
+         target="_blank"
+         rel="noopener">
+
+        Message @elenezakk ↗
+
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+
+  <div class="section-bar">
+    <span>Elene Zakariadze</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+
+</footer>
+
 </div>
 
+<!-- EXPERIENCE POPUP -->
 
-<dialog id="book" aria-label="Work experience">
- <div class="page">
-  <div class="row">Work experience<button aria-label="Close" data-close>×</button></div>
-  <article id="entry" aria-live="polite"></article>
-  <div class="row"><button id="prev">← Prev</button><span id="count"></span><button id="next">Next →</button></div>
- </div>
+<dialog id="experienceDialog" aria-label="Work experience">
+
+  <div class="experience-content">
+
+    <div class="experience-page">
+
+      <div class="experience-top">
+
+        <span>Work experience</span>
+
+        <button onclick="closeExperience()"
+                aria-label="Close">
+          ✕
+        </button>
+
+      </div>
+
+      <div id="experienceDetails"
+           aria-live="polite">
+      </div>
+
+      <div class="experience-bottom">
+
+        <button onclick="changeExperience(-1)">
+          ← Prev
+        </button>
+
+        <span id="pageNumber"></span>
+
+        <button onclick="changeExperience(1)">
+          Next →
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
 </dialog>
-<dialog id="zoom" aria-label="Analytics screenshot">
- <div class="row"><span></span><button data-close aria-label="Close">×</button></div><img alt="">
+
+<!-- SCREENSHOT POPUP -->
+
+<dialog id="imageDialog">
+
+  <button class="image-close"
+          onclick="document.getElementById('imageDialog').close()"
+          aria-label="Close">
+    ×
+  </button>
+
+  <img id="fullImage" alt="Analytics screenshot">
+
 </dialog>
-<script type="application/json" id="images">[]</script>
+
 <script>
-const $ = selector=>document.querySelector(selector);
-const original=document.documentElement.cloneNode(true);
-const jobs=[
- ['English Language School SK','Digital Marketer','Sep 2026 – Present','I plan the school’s editorial calendar, create content for prospective students and run Facebook and Instagram campaigns.'],
- ['TV Pirveli','Social Media Manager · Entertainment','Nov 2025 – Present','I select and edit clips from Dilis LIVE, Shuadghe LIVE and Pirveli Studio, write captions and track engagement on Facebook and Instagram.'],
- ['TV Pirveli','Social Media & Multimedia Manager · News and Current Affairs','May 2025 – Present','I work with journalists and editors to turn live coverage and interviews into Facebook and YouTube stories. I track reach, click-through rate and watch time.'],
- ['Skyprint','Social Media Manager','Dec 2025 – Mar 2026','I built a social strategy for an astrology app, planned daily posts, edited photos and videos and reported on engagement.'],
- ['Webapp & Bookinghub','Social Media Manager & Content Creator','Nov 2024 – May 2025','I managed social accounts, prepared creative briefs and filmed, edited and subtitled videos of events and training sessions.'],
- ['Dialogi','Social Media Manager & Content Creator','Nov 2024 – May 2025','I created posts, graphics and videos for Facebook, Instagram, LinkedIn and TikTok and reviewed how each format performed.'],
- ['Mtavari Arkhi','Social Media Manager · News and Current Affairs','Feb 2022 – Nov 2024','I managed Facebook and YouTube live streams for news and talk shows and worked with editors to publish breaking news and quote cards.'],
- ['Mtavari Arkhi','Digital Journalist','Sep 2021 – Feb 2022','I followed developing stories and adapted television reports into articles for the newsroom’s website.'],
- ['Georgian National University SEU','Social Media Manager','Sep 2018 – Sep 2020','I managed university social channels, covered academic and cultural events and tracked emerging social media trends.'],
- ['Rustavi 2','Digital Journalism Intern','2018','I researched news stories and adapted television coverage for the website.']
-];
-let index=0;
-function turn(step){
- index=(index+step+jobs.length)%jobs.length;
- const [company,role,date,copy]=jobs[index];
- $('#entry').innerHTML='<h2>'+company+'</h2><h3>'+role+'</h3><small>'+date+'</small><p>'+copy+'</p>';
- $('#count').textContent=String(index+1).padStart(2,'0')+' / '+jobs.length;
- if(step && !matchMedia('(prefers-reduced-motion: reduce)').matches) $('#entry').animate([{opacity:0,transform:'translateX('+step*20+'px)'},{opacity:1,transform:'none'}],220);
-}
-$('.folder-trigger').onclick=()=>{turn(0);$('#book').showModal()};
-$('#next').onclick=()=>turn(1);
-$('#prev').onclick=()=>turn(-1);
-$('#book').onkeydown=e=>{if(e.key==='ArrowRight')turn(1);if(e.key==='ArrowLeft')turn(-1)};
-for(const d of document.querySelectorAll('dialog')){
- d.querySelector('[data-close]').onclick=()=>d.close();
- d.onclick=e=>{if(e.target===d)d.close()};
-}
-const video=$('video');
-function unavailable(){video.hidden=true;$('#film p').hidden=false}
-video.onerror=unavailable;
-if(video.error) unavailable();
-// Add external video links here as ["Title","https://..."] pairs.
-const videos=[];
-for(const [title,url] of videos){
- const a=document.createElement('a');a.href=url;a.textContent=title+' ↗';a.className='contact-link';$('#links').append(a);
-}
-const shots=JSON.parse($('#images').textContent);
-const local=location.protocol==='file:';
-function display(src,label){
- const img=new Image();img.alt=label;img.src=src;
- const card=document.createElement('button'),caption=document.createElement('span');
- card.className='shot';caption.textContent=label+' ↗';card.append(img,caption);
- card.onclick=()=>{ $('#zoom img').src=src;$('#zoom img').alt=label;$('#zoom span').textContent=label;$('#zoom').showModal() };
- $('#gallery').append(card);
-}
-function render(){
- $('#gallery').replaceChildren();$('#captions').replaceChildren();
- if(!shots.length){
- ['Views','Reach','Engagement'].forEach((label,i)=>{
- const img=new Image();img.onload=()=>{if(!shots.length)display(img.src,label)};img.src='media/analytics-'+(i+1)+'.jpg';
- });
- }
- shots.forEach(({src,label},i)=>{
- display(src,label);
- if(!local)return;
- const input=document.createElement('input'),remove=document.createElement('button');
- input.value=label;input.setAttribute('aria-label','აღწერა '+(i+1));
- input.oninput=()=>{shots[i].label=input.value;$('#gallery').children[i].querySelector('span').textContent=input.value+' ↗'};
- input.onchange=()=>{const card=$('#gallery').children[i];card.querySelector('img').alt=input.value;card.onclick=()=>{$('#zoom img').src=src;$('#zoom img').alt=input.value;$('#zoom span').textContent=input.value;$('#zoom').showModal()}};
- remove.textContent='წაშლა ×';remove.onclick=()=>{shots.splice(i,1);render()};
- $('#captions').append(remove,input);
- });
-}
-render();
-if(local){
- $('.edit').hidden=false;
- $('.edit input').onchange=async function(){
- $('#save').disabled=true;
- for(const file of this.files){
- try{
- const src=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)});
- const img=new Image();img.src=src;await img.decode();
- shots.push({src,label:'Result '+(shots.length+1)});
- }catch{alert('სურათი ვერ გაიხსნა')}
- }
- this.value='';render();$('#save').disabled=false;
- };
- $('#save').onclick=()=>{
- original.querySelector('#images').textContent=JSON.stringify(shots).replaceAll('<','\\u003c');
- const a=document.createElement('a');a.download='index.html';a.href=URL.createObjectURL(new Blob(['<!doctype html>',original.outerHTML],{type:'text/html'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
- };
-}
-if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
-      }
-    }
-  });
 
-  for (const section of document.querySelectorAll('main section:not(.hero)')) {
-    if (section.getBoundingClientRect().top >= window.innerHeight) {
-      section.classList.add('reveal');
-      observer.observe(section);
-    }
+/* WORK EXPERIENCE DATA */
+
+const experiences = [
+
+  {
+    company: "English Language School SK",
+    position: "Digital Marketer",
+    date: "Sep 2026 – Present",
+    description:
+      "Managing social media accounts, developing editorial calendars, creating content and running Facebook and Instagram advertising campaigns to attract new students."
+  },
+
+  {
+    company: "TV Pirveli",
+    position: "Social Media Manager — Entertainment",
+    date: "Nov 2025 – Present",
+    description:
+      "Managing social media for Dilis LIVE, Shuadghe LIVE and Pirveli Studio. Editing short videos, writing captions and tracking audience engagement."
+  },
+
+  {
+    company: "TV Pirveli",
+    position: "Social Media & Multimedia Manager",
+    date: "May 2025 – Present",
+    description:
+      "Managing digital coverage of news and political programs. Adapting interviews and live broadcasts for social media, coordinating publishing and analyzing content performance."
+  },
+
+  {
+    company: "Skyprint",
+    position: "Social Media Manager",
+    date: "Dec 2025 – Mar 2026",
+    description:
+      "Developed the social media strategy for an astrology application. Created daily content, edited photos and videos and prepared performance reports."
+  },
+
+  {
+    company: "Webapp & Bookinghub",
+    position: "Social Media Manager & Content Creator",
+    date: "Nov 2024 – May 2025",
+    description:
+      "Managed social accounts and communities, developed creative briefs, filmed and edited videos and monitored content performance."
+  },
+
+  {
+    company: "Dialogi",
+    position: "Social Media Manager & Content Creator",
+    date: "Nov 2024 – May 2025",
+    description:
+      "Developed content strategies and created visual and video content for Facebook, Instagram, LinkedIn and TikTok."
+  },
+
+  {
+    company: "Mtavari Arkhi",
+    position: "Social Media Manager",
+    date: "Feb 2022 – Nov 2024",
+    description:
+      "Managed Facebook and YouTube live broadcasts, published breaking news and collaborated with video editors and graphic designers."
+  },
+
+  {
+    company: "Mtavari Arkhi",
+    position: "Digital Journalist",
+    date: "Sep 2021 – Feb 2022",
+    description:
+      "Monitored developing news stories and adapted television reports into digital articles for the newsroom website."
+  },
+
+  {
+    company: "Georgian National University SEU",
+    position: "Social Media Manager",
+    date: "Sep 2018 – Sep 2020",
+    description:
+      "Managed university social media channels, covered academic and cultural events and contributed to content strategy."
+  },
+
+  {
+    company: "Rustavi 2",
+    position: "Digital Journalism Intern",
+    date: "2018",
+    description:
+      "Researched news stories and adapted television coverage for online publication."
   }
 
-  document.body.classList.add('motion-ready');
+];
+
+let currentExperience = 0;
+
+const experienceDialog =
+  document.getElementById("experienceDialog");
+
+function openExperience() {
+
+  currentExperience = 0;
+
+  renderExperience();
+
+  experienceDialog.showModal();
+
 }
+
+function closeExperience() {
+
+  experienceDialog.close();
+
+}
+
+function renderExperience() {
+
+  const job = experiences[currentExperience];
+
+  const details =
+    document.getElementById("experienceDetails");
+
+  details.innerHTML = \`
+    <h2>\${job.company}</h2>
+    <h3>\${job.position}</h3>
+    <small>\${job.date}</small>
+    <p>\${job.description}</p>
+  \`;
+
+  document.getElementById("pageNumber").textContent =
+    String(currentExperience + 1).padStart(2, "0")
+    + " / " + experiences.length;
+
+}
+
+function changeExperience(direction) {
+
+  currentExperience =
+    (currentExperience + direction + experiences.length)
+    % experiences.length;
+
+  renderExperience();
+
+  if (!window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches) {
+
+    document.getElementById("experienceDetails").animate(
+
+      [
+        {
+          opacity: 0,
+          transform: "translateX(" + direction * 35 + "px)"
+        },
+        {
+          opacity: 1,
+          transform: "translateX(0)"
+        }
+      ],
+
+      {
+        duration: 350,
+        easing: "ease-out"
+      }
+
+    );
+
+  }
+
+}
+
+/* KEYBOARD NAVIGATION */
+
+document.addEventListener("keydown", function(event) {
+
+  if (!experienceDialog.open) return;
+
+  if (event.key === "ArrowRight") {
+    changeExperience(1);
+  }
+
+  if (event.key === "ArrowLeft") {
+    changeExperience(-1);
+  }
+
+});
+
+/* MOBILE SWIPE */
+
+let touchStart = 0;
+
+experienceDialog.addEventListener("touchstart", function(e) {
+
+  touchStart = e.changedTouches[0].screenX;
+
+}, { passive: true });
+
+experienceDialog.addEventListener("touchend", function(e) {
+
+  const touchEnd = e.changedTouches[0].screenX;
+
+  const distance = touchEnd - touchStart;
+
+  if (Math.abs(distance) > 60) {
+    changeExperience(distance < 0 ? 1 : -1);
+  }
+
+}, { passive: true });
+
+/* SCREENSHOT PREVIEW */
+
+function openImage(src) {
+
+  document.getElementById("fullImage").src = src;
+
+  document.getElementById("imageDialog").showModal();
+
+}
+
+/* CLOSE POPUPS */
+
+document.querySelectorAll("dialog").forEach(function(dialog) {
+
+  dialog.addEventListener("click", function(event) {
+
+    if (event.target === dialog) {
+      dialog.close();
+    }
+
+  });
+
+});
+
+/* MISSING VIDEOS */
+
+document.querySelectorAll(".video-card video")
+  .forEach(function(video) {
+
+    function showPlaceholder() {
+
+      video.hidden = true;
+
+      video.parentElement.querySelector(
+        ".video-placeholder"
+      ).hidden = false;
+
+    }
+
+    video.addEventListener("error", showPlaceholder);
+
+    if (video.error) {
+      showPlaceholder();
+    }
+
+  });
+
+/* MISSING SCREENSHOTS */
+
+document.querySelectorAll(".result-image img")
+  .forEach(function(image) {
+
+    function showPlaceholder() {
+
+      image.hidden = true;
+
+      image.parentElement.querySelector(
+        ".result-placeholder"
+      ).hidden = false;
+
+    }
+
+    image.addEventListener("error", showPlaceholder);
+
+    if (image.complete && !image.naturalWidth) {
+      showPlaceholder();
+    }
+
+  });
+
+/* SCROLL ANIMATION */
+
+if ("IntersectionObserver" in window) {
+
+  const observer = new IntersectionObserver(function(entries) {
+
+    entries.forEach(function(entry) {
+
+      if (entry.isIntersecting) {
+
+        entry.target.classList.add("visible");
+
+        observer.unobserve(entry.target);
+
+      }
+
+    });
+
+  }, {
+    threshold: 0.05
+  });
+
+  document.querySelectorAll("main section:not(.hero)")
+    .forEach(function(section) {
+
+      section.classList.add("reveal");
+
+      observer.observe(section);
+
+    });
+
+}
+
 </script>
+
 </body>
 </html>
-
-ა
